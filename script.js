@@ -189,7 +189,7 @@ async function loadValorantAgents() {
    .filter(agent => agent.isPlayableCharacter && agent.displayName)
    .map(agent => ({
     name: agent.displayName,
-    img: agent.fullPortrait || agent.fullPortraitV2 || agent.bustPortrait || agent.displayIcon
+    img: agent.background || agent.fullPortrait || agent.fullPortraitV2 || agent.bustPortrait || agent.displayIcon
    }))
    .sort((a,b) => a.name.localeCompare(b.name));
   if (!valorantAgents.length) throw new Error('VALORANT agent list was empty');
