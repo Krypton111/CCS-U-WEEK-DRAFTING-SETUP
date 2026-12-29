@@ -711,3 +711,15 @@ body.lol-mode .pick1 .image-display img {
     overflow: hidden;
     text-overflow: ellipsis;
 }
+
+/* Two selectable Summoner Spells per League player; one Battle Spell in MLBB. */
+.spell-controls{grid-template-columns:1fr 1fr;gap:12px}
+.spell-player{display:flex;flex-direction:column;gap:5px;min-width:0}
+.spell-player-caption{color:#aeb8dc;font:700 10px 'Segoe UI',system-ui,sans-serif;letter-spacing:.6px}
+.spell-player .spell-control{display:flex;flex-direction:row;align-items:center;gap:5px}
+.spell-player .spell-control select{flex:1;min-width:0}
+.spell-player .spell-control[hidden]{display:none}
+.spell-control-icon{width:32px;height:32px;flex:0 0 32px;object-fit:cover;border-radius:5px;border:1px solid rgba(255,226,122,.55)}
+.spell-tag.visible{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.spell-badge-item{display:inline-flex;align-items:center;gap:3px;margin-right:4px}
+.spell-tag-icon{width:23px;height:23px;object-fit:cover;border-radius:4px}
