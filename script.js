@@ -403,8 +403,8 @@ function renderSpellBadges(slot) {
   const img=document.createElement('img'); img.className='spell-tag-icon'; img.src=spellImages[activeGame][spell]||''; img.alt=`${spell} icon`;
   img.onerror=()=>{img.hidden=true;};
   img.onload=()=>{img.hidden=false;};
-  const name=document.createElement('span'); name.textContent=spell;
-  item.append(img,name); display.appendChild(item);
+  // Draft cards show spell artwork only; the selector keeps its text options.
+  item.appendChild(img); display.appendChild(item);
  });
  const active=spells.filter(Boolean);
  display.classList.toggle('visible',active.length>0);
