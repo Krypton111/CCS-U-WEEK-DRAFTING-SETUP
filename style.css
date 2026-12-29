@@ -655,3 +655,19 @@ body {
     cursor: pointer;
 }
 .clear-btn:hover { color: #ffffff; background: #a3202c; border-color: #e0525e; }
+
+
+/* GAME SELECTOR AND PER-PLAYER SPELL UI */
+.game-selector-card{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 16px;border-top:4px solid var(--gold-2)}
+.game-selector-card label{color:var(--gold-1);font:22px 'Bebas Neue',sans-serif;letter-spacing:1.5px}
+.game-selector-card select,.spell-control select{min-width:220px;padding:9px 12px;color:#fff;background:#182047;border:1px solid #46528f;border-radius:7px;font:600 13px 'Segoe UI',system-ui,sans-serif}
+.game-selector-card select:focus,.spell-control select:focus{outline:2px solid var(--gold-2);outline-offset:2px}
+#game-mode-hint{color:#aeb8dc;font:12px 'Segoe UI',system-ui,sans-serif}
+.spell-controls-card{width:300px}
+.spell-controls{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.spell-control{display:flex;flex-direction:column;gap:4px;min-width:0}
+.spell-control span{color:#aeb8dc;font:700 10px 'Segoe UI',system-ui,sans-serif;letter-spacing:.6px}
+.spell-control select{width:100%;min-width:0;padding:7px 5px;font-size:11px}
+.spell-tag{position:absolute;right:5px;bottom:35px;z-index:6;display:none;max-width:calc(100% - 38px);padding:4px 6px;overflow:hidden;color:#fff;background:rgba(8,12,36,.9);border:1px solid rgba(255,226,122,.9);border-radius:5px;font:700 10px/1.1 'Segoe UI',system-ui,sans-serif;text-overflow:ellipsis;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.45);pointer-events:none}
+.spell-tag.visible{display:block}
+@media(max-width:700px){.game-selector-card{align-items:flex-start;flex-direction:column}.spell-controls-card{width:100%}}

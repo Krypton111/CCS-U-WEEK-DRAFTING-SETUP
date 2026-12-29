@@ -64,23 +64,23 @@
 
     <div class="pick1 blue" id="slot-1">
         <div id="image-display-1" class="image-display"></div>
-        <div class="hero-tag" id="hero-tag-1"></div>
+        <div class="hero-tag" id="hero-tag-1"></div><div class="spell-tag" id="spell-display-1"></div>
     </div>
     <div class="pick1 blue" id="slot-2">
         <div id="image-display-2" class="image-display"></div>
-        <div class="hero-tag" id="hero-tag-2"></div>
+        <div class="hero-tag" id="hero-tag-2"></div><div class="spell-tag" id="spell-display-2"></div>
     </div>
     <div class="pick1 blue" id="slot-3">
         <div id="image-display-3" class="image-display"></div>
-        <div class="hero-tag" id="hero-tag-3"></div>
+        <div class="hero-tag" id="hero-tag-3"></div><div class="spell-tag" id="spell-display-3"></div>
     </div>
     <div class="pick1 blue" id="slot-4">
         <div id="image-display-4" class="image-display"></div>
-        <div class="hero-tag" id="hero-tag-4"></div>
+        <div class="hero-tag" id="hero-tag-4"></div><div class="spell-tag" id="spell-display-4"></div>
     </div>
     <div class="pick1 blue" id="slot-5">
         <div id="image-display-5" class="image-display"></div>
-        <div class="hero-tag" id="hero-tag-5"></div>
+        <div class="hero-tag" id="hero-tag-5"></div><div class="spell-tag" id="spell-display-5"></div>
     </div>
 
     <!-- Centre info panel -->
@@ -131,23 +131,23 @@
 
     <div class="pick1 red" id="slot-15">
         <div id="image-display-15" class="image-display"></div>
-        <div class="hero-tag" id="hero-tag-15"></div>
+        <div class="hero-tag" id="hero-tag-15"></div><div class="spell-tag" id="spell-display-15"></div>
     </div>
     <div class="pick1 red" id="slot-14">
         <div id="image-display-14" class="image-display"></div>
-        <div class="hero-tag" id="hero-tag-14"></div>
+        <div class="hero-tag" id="hero-tag-14"></div><div class="spell-tag" id="spell-display-14"></div>
     </div>
     <div class="pick1 red" id="slot-13">
         <div id="image-display-13" class="image-display"></div>
-        <div class="hero-tag" id="hero-tag-13"></div>
+        <div class="hero-tag" id="hero-tag-13"></div><div class="spell-tag" id="spell-display-13"></div>
     </div>
     <div class="pick1 red" id="slot-12">
         <div id="image-display-12" class="image-display"></div>
-        <div class="hero-tag" id="hero-tag-12"></div>
+        <div class="hero-tag" id="hero-tag-12"></div><div class="spell-tag" id="spell-display-12"></div>
     </div>
     <div class="pick1 red" id="slot-11">
         <div id="image-display-11" class="image-display"></div>
-        <div class="hero-tag" id="hero-tag-11"></div>
+        <div class="hero-tag" id="hero-tag-11"></div><div class="spell-tag" id="spell-display-11"></div>
     </div>
 </div>
 
@@ -170,7 +170,12 @@
 <!-- ====================== HANDLER PANEL ====================== -->
 <div class="handler">
 
-    <div class="panels">
+    <section class="card game-selector-card">
+<label for="game-selector">GAME MODE</label>
+<select id="game-selector" aria-label="Select game"><option value="mlbb" selected>Mobile Legends: Bang Bang</option><option value="lol">League of Legends</option></select>
+<span id="game-mode-hint">Mobile Legends draft mode</span>
+</section>
+<div class="panels">
 
     <section class="card blue team-card">
         <h2>BLUE SIDE</h2>
@@ -292,7 +297,10 @@
                 <input type="text" id="tournamentnamemid" placeholder="Tournament / match name">
             </section>
 
-            <section class="card gold">
+            <section class="card gold spell-controls-card">
+<h2 id="spell-controls-title">BATTLE SPELLS</h2><p class="hint">Choose a spell for each picked character. The HUD badge updates immediately.</p><div id="spell-controls" class="spell-controls"></div>
+</section>
+<section class="card gold">
                 <h2>TIMER CONTROL</h2>
                 <div class="btns">
                     <button type="button" class="btn gold" id="start">Start</button>

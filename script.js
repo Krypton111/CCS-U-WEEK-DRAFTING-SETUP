@@ -1,4 +1,4 @@
-const heroes = [
+const mobileLegendsHeroes = [
     { name: 'Aamon', img: 'Assets/HeroPick/aamon.png' },
     { name: 'Akai', img: 'Assets/HeroPick/akai.png' },
     { name: 'Aldous', img: 'Assets/HeroPick/aldous.png' },
@@ -135,8 +135,34 @@ const heroes = [
     { name: 'Zilong', img: 'Assets/HeroPick/zilong.png' }
 ];
 
+let heroes = mobileLegendsHeroes;
+let activeGame = 'mlbb';
+let leagueChampions = [];
+const spellCatalogs = {
+ mlbb: ['Arrival','Aegis','Execute','Flameshot','Flicker','Inspire','Petrify','Purify','Retribution','Sprint','Vengeance'],
+ lol: ['Barrier','Cleanse','Exhaust','Flash','Ghost','Heal','Ignite','Smite','Teleport']
+};
+const fallbackLeagueChampions = [
+"Aatrox","Ahri","Akali","Akshan","Alistar","Ambessa","Amumu","Anivia","Annie","Aphelios","Ashe","Aurelion Sol","Aurora","Azir","Bard","Bel'Veth","Blitzcrank","Brand","Braum","Briar","Caitlyn","Camille","Cassiopeia","Cho'Gath","Corki","Darius","Diana","Dr. Mundo","Draven","Ekko","Elise","Evelynn","Ezreal","Fiddlesticks","Fiora","Fizz","Galio","Gangplank","Garen","Gnar","Gragas","Graves","Gwen","Hecarim","Heimerdinger","Hwei","Illaoi","Irelia","Ivern","Janna","Jarvan IV","Jax","Jayce","Jhin","Jinx","Kai'Sa","Kalista","Karma","Karthus","Kassadin","Katarina","Kayle","Kayn","Kennen","Kha'Zix","Kindred","Kled","Kog'Maw","LeBlanc","Lee Sin","Leona","Lillia","Lissandra","Lucian","Lulu","Lux","Malphite","Malzahar","Maokai","Master Yi","Mel","Milio","Miss Fortune","Mordekaiser","Morgana","Naafiri","Nami","Nasus","Nautilus","Neeko","Nidalee","Nilah","Nocturne","Nunu & Willump","Olaf","Orianna","Ornn","Pantheon","Poppy","Pyke","Qiyana","Quinn","Rakan","Rammus","Rek'Sai","Rell","Renata Glasc","Renekton","Rengar","Riven","Rumble","Ryze","Samira","Sejuani","Senna","Seraphine","Sett","Shaco","Shen","Shyvana","Singed","Sion","Sivir","Skarner","Smolder","Sona","Soraka","Swain","Sylas","Syndra","Tahm Kench","Taliyah","Talon","Taric","Teemo","Thresh","Tristana","Trundle","Tryndamere","Twisted Fate","Twitch","Udyr","Urgot","Varus","Vayne","Veigar","Vel'Koz","Vex","Vi","Viego","Viktor","Vladimir","Volibear","Warwick","Wukong","Xayah","Xerath","Xin Zhao","Yasuo","Yone","Yorick","Yuumi","Zac","Zed","Zeri","Ziggs","Zilean","Zoe","Zyra"
+];
+async function loadLeagueChampions() {
+ try {
+  const vr = await fetch('https://ddragon.leagueoflegends.com/api/versions.json');
+  if (!vr.ok) throw new Error('Data Dragon version request failed');
+  const version = (await vr.json())[0];
+  const cr = await fetch(`https://ddragon.leagueoflegends.com/cdn/${version}/data/en_US/champion.json`);
+  if (!cr.ok) throw new Error('Data Dragon champion request failed');
+  const data = await cr.json();
+  leagueChampions = Object.values(data.data).map(c => ({name:c.name,img:`https://ddragon.leagueoflegends.com/cdn/${version}/img/champion/${c.image.full}`})).sort((a,b)=>a.name.localeCompare(b.name));
+ } catch (error) {
+  console.warn('Using fallback League champion catalog.', error);
+  leagueChampions = fallbackLeagueChampions.map(name => ({name,img:`https://ddragon.leagueoflegends.com/cdn/img/champion/${name.replace(/[^a-zA-Z]/g,'')}.png`}));
+ }
+ if (activeGame === 'lol') heroes = leagueChampions;
+}
+
 /* =====================================================================
-   MLBB DRAFT PICK HUD  -  script.js
+   MULTI-GAME DRAFT PICK HUD  -  script.js
    Slot numbers:  1-5 blue picks | 6-10 blue bans | 11-15 red picks | 16-20 red bans
    ===================================================================== */
 
@@ -242,6 +268,7 @@ function fadeOutTag(id) {
 
 function clearSlot(id) {
     $(`search-${id}`).value = '';
+    if (id <= 5 || (id >= 11 && id <= 15)) setSpell(id, '');
     $(`image-display-${id}`).innerHTML = '';
     $(`dropdown-items-${id}`).innerHTML = '';
     const tag = $(`hero-tag-${id}`);
@@ -271,6 +298,53 @@ function resetAllDropdowns() {
         setTimeout(() => clearSlot(i), 500);     // wait for the fly-out animation
     }
 }
+
+/* ---------------------------------------------------------------------
+   GAME MODE + SPELL CONTROLS
+--------------------------------------------------------------------- */
+function createSpellControls() {
+ const container = $('spell-controls');
+ [1,2,3,4,5,11,12,13,14,15].forEach((slot,index) => {
+  const label=document.createElement('label'); label.className='spell-control'; label.htmlFor=`spell-select-${slot}`;
+  const caption=document.createElement('span'); caption.textContent=`${index<5?'BLUE':'RED'} · PLAYER ${index%5+1}`;
+  const select=document.createElement('select'); select.id=`spell-select-${slot}`; select.dataset.slot=slot;
+  select.addEventListener('change',()=>setSpell(slot,select.value));
+  label.append(caption,select); container.appendChild(label);
+ });
+ refreshSpellOptions();
+}
+function refreshSpellOptions() {
+ document.querySelectorAll('.spell-control select').forEach(select=>{
+  const previous=select.value, options=spellCatalogs[activeGame];
+  select.innerHTML='<option value="">No spell selected</option>';
+  options.forEach(spell=>{const option=document.createElement('option');option.value=spell;option.textContent=spell;select.appendChild(option);});
+  select.value=options.includes(previous)?previous:'';
+  setSpell(Number(select.dataset.slot),select.value);
+ });
+ $('spell-controls-title').textContent=activeGame==='mlbb'?'BATTLE SPELLS':'SUMMONER SPELLS';
+}
+function setSpell(slot,spell) {
+ const display=$(`spell-display-${slot}`), control=$(`spell-select-${slot}`);
+ if(!display)return;
+ display.textContent=spell||''; display.classList.toggle('visible',Boolean(spell));
+ display.title=spell?`${activeGame==='mlbb'?'Battle Spell':'Summoner Spell'}: ${spell}`:'';
+ if(control && control.value!==spell)control.value=spell;
+}
+function switchGame(game) {
+ if(!['mlbb','lol'].includes(game))return;
+ activeGame=game; heroes=game==='mlbb'?mobileLegendsHeroes:leagueChampions;
+ closeAllDropdowns(); resetAllDropdowns();
+ document.querySelectorAll('.dropdown').forEach(input=>{input.value='';});
+ $('game-mode-hint').textContent=game==='mlbb'?'Mobile Legends draft mode · Heroes and Battle Spells':'League of Legends draft mode · Champions and Summoner Spells';
+ refreshSpellOptions();
+ document.title=game==='mlbb'?'MLBB DRAFT AND BAN TOOL':'LEAGUE OF LEGENDS DRAFT TOOL';
+ if(game==='lol' && leagueChampions.length===0) {
+  $('game-mode-hint').textContent='Loading League of Legends champion list…';
+  loadLeagueChampions().then(()=>{if(activeGame==='lol'){$('game-mode-hint').textContent='League of Legends draft mode · Champions and Summoner Spells';}});
+ }
+}
+$('game-selector').addEventListener('change',event=>switchGame(event.target.value));
+createSpellControls();
 
 /* ---------------------------------------------------------------------
    NICKNAMES
