@@ -671,3 +671,13 @@ body {
 .spell-tag{position:absolute;right:5px;bottom:35px;z-index:6;display:none;max-width:calc(100% - 38px);padding:4px 6px;overflow:hidden;color:#fff;background:rgba(8,12,36,.9);border:1px solid rgba(255,226,122,.9);border-radius:5px;font:700 10px/1.1 'Segoe UI',system-ui,sans-serif;text-overflow:ellipsis;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.45);pointer-events:none}
 .spell-tag.visible{display:block}
 @media(max-width:700px){.game-selector-card{align-items:flex-start;flex-direction:column}.spell-controls-card{width:100%}}
+
+
+/* League of Legends uses full champion splash art rather than square icons. */
+body.lol-mode .pick1 .image-display img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center 18%;
+}
