@@ -174,6 +174,32 @@ const selectedSpells = {};
 const fallbackLeagueChampions = [
 "Aatrox","Ahri","Akali","Akshan","Alistar","Ambessa","Amumu","Anivia","Annie","Aphelios","Ashe","Aurelion Sol","Aurora","Azir","Bard","Bel'Veth","Blitzcrank","Brand","Braum","Briar","Caitlyn","Camille","Cassiopeia","Cho'Gath","Corki","Darius","Diana","Dr. Mundo","Draven","Ekko","Elise","Evelynn","Ezreal","Fiddlesticks","Fiora","Fizz","Galio","Gangplank","Garen","Gnar","Gragas","Graves","Gwen","Hecarim","Heimerdinger","Hwei","Illaoi","Irelia","Ivern","Janna","Jarvan IV","Jax","Jayce","Jhin","Jinx","Kai'Sa","Kalista","Karma","Karthus","Kassadin","Katarina","Kayle","Kayn","Kennen","Kha'Zix","Kindred","Kled","Kog'Maw","LeBlanc","Lee Sin","Leona","Lillia","Lissandra","Lucian","Lulu","Lux","Malphite","Malzahar","Maokai","Master Yi","Mel","Milio","Miss Fortune","Mordekaiser","Morgana","Naafiri","Nami","Nasus","Nautilus","Neeko","Nidalee","Nilah","Nocturne","Nunu & Willump","Olaf","Orianna","Ornn","Pantheon","Poppy","Pyke","Qiyana","Quinn","Rakan","Rammus","Rek'Sai","Rell","Renata Glasc","Renekton","Rengar","Riven","Rumble","Ryze","Samira","Sejuani","Senna","Seraphine","Sett","Shaco","Shen","Shyvana","Singed","Sion","Sivir","Skarner","Smolder","Sona","Soraka","Swain","Sylas","Syndra","Tahm Kench","Taliyah","Talon","Taric","Teemo","Thresh","Tristana","Trundle","Tryndamere","Twisted Fate","Twitch","Udyr","Urgot","Varus","Vayne","Veigar","Vel'Koz","Vex","Vi","Viego","Viktor","Vladimir","Volibear","Warwick","Wukong","Xayah","Xerath","Xin Zhao","Yasuo","Yone","Yorick","Yuumi","Zac","Zed","Zeri","Ziggs","Zilean","Zoe","Zyra"
 ];
+let valorantAgents = [];
+const fallbackValorantAgents = [
+ 'Astra','Breach','Brimstone','Chamber','Clove','Cypher','Deadlock','Fade',
+ 'Gekko','Harbor','Iso','Jett','KAY/O','Killjoy','Neon','Omen','Phoenix',
+ 'Raze','Reyna','Sage','Skye','Sova','Tejo','Viper','Vyse','Waylay','Yoru'
+];
+async function loadValorantAgents() {
+ try {
+  const response = await fetch('https://valorant-api.com/v1/agents?isPlayableCharacter=true&language=en-US');
+  if (!response.ok) throw new Error('VALORANT agent request failed');
+  const payload = await response.json();
+  valorantAgents = payload.data
+   .filter(agent => agent.isPlayableCharacter && agent.displayName)
+   .map(agent => ({
+    name: agent.displayName,
+    img: agent.fullPortrait || agent.fullPortraitV2 || agent.bustPortrait || agent.displayIcon
+   }))
+   .sort((a,b) => a.name.localeCompare(b.name));
+  if (!valorantAgents.length) throw new Error('VALORANT agent list was empty');
+ } catch (error) {
+  console.warn('Using fallback VALORANT agent catalog.', error);
+  valorantAgents = fallbackValorantAgents.map(name => ({name, img:''}));
+ }
+ if (activeGame === 'valorant') heroes = valorantAgents;
+}
+
 async function loadLeagueChampions() {
  try {
   const vr = await fetch('https://ddragon.leagueoflegends.com/api/versions.json');
@@ -411,15 +437,23 @@ function renderSpellBadges(slot) {
  display.title=active.length?`${activeGame==='mlbb'?'Battle Spell':'Summoner Spells'}: ${active.join(' + ')}`:'';
 }
 function switchGame(game) {
- if(!['mlbb','lol'].includes(game))return;
+ if(!['mlbb','lol','valorant'].includes(game))return;
  activeGame=game;
- document.body.classList.toggle('lol-mode', game === 'lol'); heroes=game==='mlbb'?mobileLegendsHeroes:leagueChampions;
+ document.body.classList.toggle('lol-mode', game === 'lol');
+ document.body.classList.toggle('valorant-mode', game === 'valorant');
+ heroes=game==='mlbb'?mobileLegendsHeroes:game==='lol'?leagueChampions:valorantAgents;
  closeAllDropdowns();
  for (let slot = 1; slot <= TOTAL_SLOTS; slot++) clearSlot(slot);
  document.querySelectorAll('.dropdown').forEach(input=>{input.value='';});
- $('game-mode-hint').textContent=game==='mlbb'?'Mobile Legends draft mode · Heroes and Battle Spells':'League of Legends draft mode · Champions and Summoner Spells';
+ $('spell-controls-title').textContent=game==='mlbb'?'BATTLE SPELLS':game==='lol'?'SUMMONER SPELLS':'SPELLS';
+ $('spell-controls-title').closest('.spell-controls-card').hidden=game==='valorant';
+ $('game-mode-hint').textContent=game==='mlbb'?'Mobile Legends draft mode · Heroes and Battle Spells':game==='lol'?'League of Legends draft mode · Champions and Summoner Spells':'VALORANT draft mode · Agents only · Picks and bans';
  refreshSpellOptions();
- document.title=game==='mlbb'?'MLBB DRAFT AND BAN TOOL':'LEAGUE OF LEGENDS DRAFT TOOL';
+ document.title=game==='mlbb'?'MLBB DRAFT AND BAN TOOL':game==='lol'?'LEAGUE OF LEGENDS DRAFT TOOL':'VALORANT DRAFT TOOL';
+ if(game==='valorant' && valorantAgents.length===0) {
+  $('game-mode-hint').textContent='Loading VALORANT agent list…';
+  loadValorantAgents().then(()=>{if(activeGame==='valorant'){$('game-mode-hint').textContent='VALORANT draft mode · Agents only · Picks and bans';}});
+ }
  if(game==='lol' && leagueChampions.length===0) {
   $('game-mode-hint').textContent='Loading League of Legends champion list…';
   loadLeagueChampions().then(()=>{if(activeGame==='lol'){refreshSpellOptions();$('game-mode-hint').textContent='League of Legends draft mode · Champions and Summoner Spells';}});

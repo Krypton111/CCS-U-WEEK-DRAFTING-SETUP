@@ -723,3 +723,13 @@ body.lol-mode .pick1 .image-display img {
 .spell-tag.visible{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 .spell-badge-item{display:inline-flex;align-items:center;gap:3px;margin-right:4px}
 .spell-tag-icon{width:23px;height:23px;object-fit:cover;border-radius:4px}
+
+
+/* VALORANT agent portraits use the same full-card treatment as League splash art. */
+body.valorant-mode .pick1 .image-display img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center 18%;
+}
