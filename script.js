@@ -152,6 +152,21 @@ const mlbbSpellSlugs = {
 Object.entries(mlbbSpellSlugs).forEach(([name,slug])=>{
  spellImages.mlbb[name]=`https://mlbb-knowledge.vercel.app/_next/image?q=75&url=%2Fmlbb%2Fbattle-spells%2F${slug}.png&w=128`;
 });
+// CommunityDragon's latest extracted League game assets.
+const lolSpellFiles = {
+ Barrier:'summonerbarrier.png',
+ Cleanse:'summoner_boost.png',
+ Exhaust:'summoner_exhaust.png',
+ Flash:'summoner_flash.png',
+ Ghost:'summoner_haste.png',
+ Heal:'summoner_heal.png',
+ Ignite:'summonerignite.png',
+ Smite:'summoner_smite.png',
+ Teleport:'summoner_teleport_new.png'
+};
+Object.entries(lolSpellFiles).forEach(([name,file])=>{
+ spellImages.lol[name]=`https://raw.communitydragon.org/latest/game/assets/spells/icons2d/${file}`;
+});
 const selectedSpells = {};
 const fallbackLeagueChampions = [
 "Aatrox","Ahri","Akali","Akshan","Alistar","Ambessa","Amumu","Anivia","Annie","Aphelios","Ashe","Aurelion Sol","Aurora","Azir","Bard","Bel'Veth","Blitzcrank","Brand","Braum","Briar","Caitlyn","Camille","Cassiopeia","Cho'Gath","Corki","Darius","Diana","Dr. Mundo","Draven","Ekko","Elise","Evelynn","Ezreal","Fiddlesticks","Fiora","Fizz","Galio","Gangplank","Garen","Gnar","Gragas","Graves","Gwen","Hecarim","Heimerdinger","Hwei","Illaoi","Irelia","Ivern","Janna","Jarvan IV","Jax","Jayce","Jhin","Jinx","Kai'Sa","Kalista","Karma","Karthus","Kassadin","Katarina","Kayle","Kayn","Kennen","Kha'Zix","Kindred","Kled","Kog'Maw","LeBlanc","Lee Sin","Leona","Lillia","Lissandra","Lucian","Lulu","Lux","Malphite","Malzahar","Maokai","Master Yi","Mel","Milio","Miss Fortune","Mordekaiser","Morgana","Naafiri","Nami","Nasus","Nautilus","Neeko","Nidalee","Nilah","Nocturne","Nunu & Willump","Olaf","Orianna","Ornn","Pantheon","Poppy","Pyke","Qiyana","Quinn","Rakan","Rammus","Rek'Sai","Rell","Renata Glasc","Renekton","Rengar","Riven","Rumble","Ryze","Samira","Sejuani","Senna","Seraphine","Sett","Shaco","Shen","Shyvana","Singed","Sion","Sivir","Skarner","Smolder","Sona","Soraka","Swain","Sylas","Syndra","Tahm Kench","Taliyah","Talon","Taric","Teemo","Thresh","Tristana","Trundle","Tryndamere","Twisted Fate","Twitch","Udyr","Urgot","Varus","Vayne","Veigar","Vel'Koz","Vex","Vi","Viego","Viktor","Vladimir","Volibear","Warwick","Wukong","Xayah","Xerath","Xin Zhao","Yasuo","Yone","Yorick","Yuumi","Zac","Zed","Zeri","Ziggs","Zilean","Zoe","Zyra"
@@ -164,15 +179,6 @@ async function loadLeagueChampions() {
   const cr = await fetch(`https://ddragon.leagueoflegends.com/cdn/${version}/data/en_US/champion.json`);
   if (!cr.ok) throw new Error('Data Dragon champion request failed');
   const data = await cr.json();
-  const sr = await fetch(`https://ddragon.leagueoflegends.com/cdn/${version}/data/en_US/summoner.json`);
-  if (sr.ok) {
-   const spellData = await sr.json();
-   Object.values(spellData.data).forEach(spell => {
-    const clean = spell.name.toLowerCase().replace(/[^a-z]/g,'');
-    const match = spellCatalogs.lol.find(name => name.toLowerCase().replace(/[^a-z]/g,'') === clean);
-    if (match) spellImages.lol[match] = `https://ddragon.leagueoflegends.com/cdn/${version}/img/spell/${spell.image.full}`;
-   });
-  }
   leagueChampions = Object.values(data.data).map(c => ({name:c.name,img:`https://ddragon.leagueoflegends.com/cdn/img/champion/loading/${c.id}_0.jpg`})).sort((a,b)=>a.name.localeCompare(b.name));
  } catch (error) {
   console.warn('Using fallback League champion catalog.', error);
