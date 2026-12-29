@@ -165,7 +165,10 @@ const lolSpellFiles = {
  Teleport:'summoner_teleport_new.png'
 };
 Object.entries(lolSpellFiles).forEach(([name,file])=>{
- spellImages.lol[name]=`https://raw.communitydragon.org/latest/game/assets/spells/icons2d/${file}`;
+ const assetFolder = (name==='Barrier' || name==='Ignite')
+  ? 'https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/data/spells/icons2d/'
+  : 'https://raw.communitydragon.org/latest/game/assets/spells/icons2d/';
+ spellImages.lol[name]=`${assetFolder}${file}`;
 });
 const selectedSpells = {};
 const fallbackLeagueChampions = [
