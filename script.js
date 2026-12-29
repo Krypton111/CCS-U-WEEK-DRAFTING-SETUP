@@ -366,6 +366,15 @@ function refreshSpellOptions() {
   label.hidden=activeGame==='mlbb' && spellIndex===1;
   if(!selectedSpells[slot])selectedSpells[slot]=['',''];
   selectedSpells[slot][spellIndex]=select.value;
+
+  // Keep selector artwork synchronized when options are rebuilt or restored.
+  const icon=label.querySelector('.spell-control-icon');
+  const imageUrl=select.value ? spellImages[activeGame][select.value] : '';
+  icon.onerror=()=>{icon.hidden=true;};
+  icon.onload=()=>{icon.hidden=false;};
+  icon.hidden=!imageUrl;
+  if(imageUrl) icon.src=imageUrl;
+  else icon.removeAttribute('src');
  });
  [1,2,3,4,5,11,12,13,14,15].forEach(slot=>renderSpellBadges(slot));
  $('spell-controls-title').textContent=activeGame==='mlbb'?'BATTLE SPELLS':'SUMMONER SPELLS';
@@ -393,6 +402,7 @@ function renderSpellBadges(slot) {
   const item=document.createElement('span'); item.className='spell-badge-item';
   const img=document.createElement('img'); img.className='spell-tag-icon'; img.src=spellImages[activeGame][spell]||''; img.alt=`${spell} icon`;
   img.onerror=()=>{img.hidden=true;};
+  img.onload=()=>{img.hidden=false;};
   const name=document.createElement('span'); name.textContent=spell;
   item.append(img,name); display.appendChild(item);
  });
