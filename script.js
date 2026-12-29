@@ -153,13 +153,13 @@ async function loadLeagueChampions() {
   const cr = await fetch(`https://ddragon.leagueoflegends.com/cdn/${version}/data/en_US/champion.json`);
   if (!cr.ok) throw new Error('Data Dragon champion request failed');
   const data = await cr.json();
-  leagueChampions = Object.values(data.data).map(c => ({name:c.name,img:`https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${c.id}_0.jpg`})).sort((a,b)=>a.name.localeCompare(b.name));
+  leagueChampions = Object.values(data.data).map(c => ({name:c.name,img:`https://ddragon.leagueoflegends.com/cdn/img/champion/loading/${c.id}_0.jpg`})).sort((a,b)=>a.name.localeCompare(b.name));
  } catch (error) {
   console.warn('Using fallback League champion catalog.', error);
   const fallbackKeys = {"Aurelion Sol":"AurelionSol","Bel'Veth":"Belveth","Cho'Gath":"Chogath","Dr. Mundo":"DrMundo","Jarvan IV":"JarvanIV","Kai'Sa":"Kaisa","Kha'Zix":"Khazix","Kog'Maw":"KogMaw","Lee Sin":"LeeSin","Master Yi":"MasterYi","Miss Fortune":"MissFortune","Nunu & Willump":"Nunu","Rek'Sai":"RekSai","Tahm Kench":"TahmKench","Twisted Fate":"TwistedFate","Vel'Koz":"Velkoz","Xin Zhao":"XinZhao","Wukong":"MonkeyKing"};
   leagueChampions = fallbackLeagueChampions.map(name => {
    const key = fallbackKeys[name] || name.replace(/[^a-zA-Z]/g, '');
-   return {name, img:`https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${key}_0.jpg`};
+   return {name, img:`https://ddragon.leagueoflegends.com/cdn/img/champion/loading/${key}_0.jpg`};
   });
  }
  if (activeGame === 'lol') heroes = leagueChampions;
