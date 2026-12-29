@@ -1,0 +1,657 @@
+/* =====================================================================
+   MLBB DRAFT PICK HUD  -  style.css
+   Green background (#00ff62) is kept for chroma key / livestream.
+   Colour palette lives in :root, change the variables to re-theme.
+   ===================================================================== */
+@font-face {
+    font-family: 'Bebas Neue';
+    src: url('Assets/Font/BebasNeue-Regular.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+:root {
+    --blue-1: #2b7bff;
+    --blue-2: #0a3fb0;
+    --blue-3: #06246b;
+    --red-1:  #ff3b47;
+    --red-2:  #b4101e;
+    --red-3:  #6e0610;
+    --gold-1: #ffe27a;
+    --gold-2: #f0bd2a;
+    --gold-3: #c88a0a;
+    --navy-1: #141a45;
+    --navy-2: #080c24;
+    --paper:  #f3f5fa;
+    --ink:    #0a1030;
+}
+
+body {
+    margin: 8px;
+    font-family: 'Bebas Neue', sans-serif;
+    background-color: #00ff62;   /* GREEN SCREEN - do not change */
+}
+
+/* =====================================================================
+   HUD  -  TOP ROW (team names, bans, tournament name)
+   ===================================================================== */
+.ban {
+    display: flex;
+    margin-top: 20px;
+}
+
+.teamnameblue,
+.teamnamered {
+    width: 350px;
+    height: 80px;
+    margin: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.teamnameblue {
+    background: linear-gradient(180deg, var(--blue-1) 0%, var(--blue-2) 60%, var(--blue-3) 100%);
+    box-shadow: inset 0 -4px 0 var(--gold-2);
+}
+
+.teamnamered {
+    background: linear-gradient(180deg, var(--red-1) 0%, var(--red-2) 60%, var(--red-3) 100%);
+    box-shadow: inset 0 -4px 0 var(--gold-2);
+}
+
+.team-name-display {
+    max-width: 100%;
+    padding: 0 14px;
+    box-sizing: border-box;
+    font-size: 46px;
+    line-height: 1;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* ---- Ban slots ---- */
+.ban1 {
+    position: relative;
+    width: 82px;
+    height: 80px;
+    margin: 1px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #1b2257, #0a0f2c);
+}
+
+/* grey "ban" icon behind the hero */
+.ban1::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("Assets/Other/ban.png") center / 100% no-repeat;
+    filter: grayscale(100%);
+    opacity: 0.9;
+}
+
+/* team colour line at the bottom of every ban slot */
+.ban1::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    z-index: 4;
+}
+.ban1.blue::after { background: var(--blue-1); }
+.ban1.red::after  { background: var(--red-1); }
+
+.ban1 .image-display img {
+    filter: grayscale(100%);
+}
+
+/* ---- Tournament name (top centre) ---- */
+.tournamentname {
+    width: 350px;
+    height: 80px;
+    margin: 1px 5px 0 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: #9900ff;
+    background-image: url("Assets/Other/Tournamentnamebg.jpg");
+    background-size: 105%;
+    background-position: center;
+}
+
+.tournamentnamemid {
+    margin: 0;
+    padding: 10px 14px 4px;
+    font-size: 34px;
+    line-height: 0.95;
+    letter-spacing: 1px;
+    font-weight: normal;
+    text-align: center;
+    color: #ffffff;
+    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* =====================================================================
+   HUD  -  PICK ROW
+   ===================================================================== */
+.pick {
+    display: flex;
+}
+
+.pick1 {
+    position: relative;
+    width: 152.4px;
+    height: 220px;
+    margin: 1px;
+    overflow: hidden;
+    background-color: blueviolet;
+    background-image: url("Assets/Other/Pickbg.jpg");
+    background-position: center;
+    background-size: 110%;
+}
+
+/* hero picture */
+.image-display {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.image-display img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* vertical hero name strip (fades in/out, feathered at the bottom) */
+.hero-tag {
+    position: absolute;
+    top: 0;
+    bottom: 30px;              /* stops above the nickname bar */
+    width: 28px;
+    z-index: 3;
+    box-sizing: border-box;
+    padding-bottom: 34px;      /* keeps the name clear of the feathered end */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    writing-mode: vertical-rl;
+    font-size: 21px;
+    line-height: 1;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+    /* fade out (when removed) */
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    /* feather: strip melts away towards the bottom */
+    -webkit-mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 44px), transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 44px), transparent 100%);
+}
+/* fade in (a little delayed so it appears as the hero lands) */
+.hero-tag.visible {
+    opacity: 1;
+    transition: opacity 0.9s ease 0.6s;
+}
+.hero-tag span { display: block; }
+
+.pick1.blue .hero-tag {
+    left: 0;
+    background: linear-gradient(90deg, var(--blue-2), var(--blue-1));
+    border-left: 2px solid var(--gold-2);
+}
+.pick1.blue .hero-tag span { transform: rotate(180deg); }   /* reads bottom -> top */
+
+.pick1.red .hero-tag {
+    right: 0;                  /* reads top -> bottom */
+    background: linear-gradient(90deg, var(--red-1), var(--red-2));
+    border-right: 2px solid var(--gold-2);
+}
+
+/* =====================================================================
+   HUD  -  CENTRE INFO PANEL
+   ===================================================================== */
+.tournamentinfo {
+    position: relative;
+    width: 350px;
+    height: 250px;
+    margin: 1px 5px 0 5px;
+    overflow: hidden;
+    background-color: #9900ff;
+    background-image: url("Assets/Other/Tounamentinfobg.jpg");
+    background-size: 110%;
+    background-position: center;
+}
+/* blue | red split bar at the bottom */
+.tournamentinfo::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 8px;
+    background: linear-gradient(90deg, var(--blue-1) 0 50%, var(--red-1) 50% 100%);
+}
+
+.tournamentlogo {
+    width: 150px;
+    height: 75px;
+    margin: 20px auto 0;
+    display: flex;
+    overflow: hidden;
+}
+
+.logoprop {
+    width: 150px;
+    height: 75px;
+    margin-left: 2px;
+    object-fit: contain;
+}
+
+/* gold phase bar */
+.phase {
+    width: 230px;
+    height: 28px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--ink);
+    background: linear-gradient(180deg, var(--gold-1), var(--gold-2) 60%, var(--gold-3));
+    clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%);
+}
+
+.bluevsred {
+    width: 310px;
+    height: 80px;
+    margin: 5px auto 10px;
+    display: flex;
+}
+
+.bluelogo,
+.redlogo {
+    width: 100px;
+    height: 100px;
+    overflow: hidden;
+}
+
+.bluelogo .image-container,
+.redlogo .image-container {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.image-container img {
+    width: 83.3px;
+    height: 80px;
+    object-fit: contain;
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+.image-container img:hover { transform: scale(1.05); }
+
+.vslogo {
+    width: 120px;
+}
+
+.timer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+    line-height: 1;
+    color: #ffffff;
+    text-shadow: 0 0 14px rgba(255, 200, 60, 0.55);
+}
+
+.direction img {
+    display: block;
+    width: 100px;
+    height: auto;
+    margin: -5px auto 0;
+}
+
+/* win markers */
+.winlose {
+    width: 294px;
+    height: 10px;
+    margin: auto;
+    display: flex;
+}
+
+.win1 {
+    width: 83.33333px;
+    height: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.midwin {
+    width: 130px;
+    height: 10px;
+}
+
+.w {
+    width: 27px;
+    height: 10px;
+    margin: 0 1px;
+    display: flex;
+}
+
+.wimg {
+    width: 27px;
+    height: 10px;
+    overflow: hidden;
+    background: #2a3170;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+.wimg img {
+    display: none;            /* shown when the win box is ticked */
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* =====================================================================
+   HUD  -  NICKNAME BARS
+   ===================================================================== */
+.bottom {
+    display: flex;
+}
+
+.infobottom {
+    width: 350px;
+    height: 0;
+    margin: 0 5px;
+}
+
+.nameholder {
+    position: relative;
+    z-index: 5;
+    width: 152.4px;
+    height: 30px;
+    margin: -30px 1px 0 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: #ffffff;
+}
+.nameholder p {
+    margin: 0;
+    padding: 0 8px;
+    max-width: 100%;
+    box-sizing: border-box;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+.nameholder.blue { background: linear-gradient(180deg, var(--blue-1), var(--blue-2)); }
+.nameholder.red  { background: linear-gradient(180deg, var(--red-1),  var(--red-2)); }
+
+/* =====================================================================
+   ANIMATIONS
+   ===================================================================== */
+.fly-in  { animation: flyIn 1.5s ease-in-out; }
+.fly-out { animation: flyOut 1.2s ease-in-out; }
+
+@keyframes flyIn {
+    0%   { opacity: 1; transform: translateY(250px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes flyOut {
+    0%   { opacity: 1; transform: translateX(0); }
+    100% { opacity: 1; transform: translateY(650px); }
+}
+
+/* =====================================================================
+   HANDLER PANEL  (below the HUD - not part of the stream capture)
+   ===================================================================== */
+.handler {
+    margin: 22px 0 30px;
+    font-family: 'Segoe UI', system-ui, Arial, sans-serif;
+    font-size: 14px;
+    color: #e9edf7;
+}
+.handler * { box-sizing: border-box; }
+
+.handler h1,
+.handler h2 {
+    margin: 0;
+    font-family: 'Bebas Neue', sans-serif;
+    font-weight: normal;
+    letter-spacing: 1.5px;
+}
+.handler h1 { font-size: 30px; }
+.handler h2 { font-size: 24px; margin-bottom: 10px; }
+
+.card {
+    padding: 14px 16px;
+    background: rgba(9, 13, 36, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+.card.blue { border-top: 4px solid var(--blue-1); }
+.card.red  { border-top: 4px solid var(--red-1); }
+.card.gold { border-top: 4px solid var(--gold-2); }
+
+.panels {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+/* ---- buttons ---- */
+.btn {
+    padding: 9px 16px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    background: #232b5c;
+    border: 1px solid #38418a;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.05s;
+}
+.btn:hover   { background: #2f3a7c; }
+.btn:active  { transform: translateY(1px); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn.primary { background: #1f5fe0; border-color: #4a86ff; }
+.btn.primary:hover { background: #2c70f5; }
+.btn.danger  { background: #a3202c; border-color: #e0525e; }
+.btn.danger:hover  { background: #c12a38; }
+.btn.gold    { background: var(--gold-2); border-color: var(--gold-1); color: var(--ink); }
+.btn.gold:hover { background: var(--gold-1); }
+
+/* ---- text inputs ---- */
+.handler input[type="text"] {
+    width: 100%;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #ffffff;
+    background: #182047;
+    border: 1px solid #2b3466;
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+.handler input[type="text"]::placeholder { color: #8a93b8; }
+.handler input[type="text"]:focus {
+    border-color: var(--gold-2);
+    box-shadow: 0 0 0 3px rgba(240, 189, 42, 0.25);
+}
+
+/* ---- team card ---- */
+.team-card { width: 590px; }
+
+.meta {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px 10px;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.meta .file-line {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.file-btn {
+    padding: 7px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    background: #232b5c;
+    border: 1px solid #38418a;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.file-btn:hover { background: #2f3a7c; }
+.file-name {
+    min-width: 0;
+    font-size: 12px;
+    color: #8a93b8;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.wins { display: flex; align-items: center; gap: 6px; }
+.wins .label {
+    margin-right: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #8a93b8;
+    text-transform: uppercase;
+}
+.chip input { position: absolute; opacity: 0; pointer-events: none; }
+.chip span {
+    display: inline-block;
+    min-width: 34px;
+    padding: 6px 10px;
+    text-align: center;
+    font-weight: 700;
+    background: #182047;
+    border: 1px solid #2b3466;
+    border-radius: 6px;
+    cursor: pointer;
+    user-select: none;
+}
+.chip { position: relative; }
+.chip input:checked + span {
+    color: var(--ink);
+    background: var(--gold-2);
+    border-color: var(--gold-1);
+}
+.chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(240, 189, 42, 0.35); }
+
+/* ---- draft rows ---- */
+.row {
+    display: grid;
+    grid-template-columns: 18px 118px 1fr 30px 1fr 30px;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 6px;
+}
+.row.head {
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #8a93b8;
+    text-transform: uppercase;
+}
+.row.head .wide { grid-column: span 2; }
+.idx { text-align: center; font-weight: 700; color: #8a93b8; }
+
+/* ---- hero dropdown ---- */
+.dropdown-container { position: relative; }
+.dropdown-items {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    z-index: 50;
+    width: 100%;
+    min-width: 170px;
+    max-height: 220px;
+    overflow-y: auto;
+    background: #10163a;
+    border: 1px solid #38418a;
+    border-radius: 8px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+.dropdown-items:empty { display: none; }
+.dropdown-item {
+    padding: 7px 10px;
+    font-size: 13px;
+    color: #e9edf7;
+    cursor: pointer;
+}
+.dropdown-item:hover { background: #2a3470; }
+
+/* ---- right-hand column: control + timer ---- */
+.side-col {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 16px;
+}
+.side-col > .card { width: 270px; }
+.side-col .btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+.hint {
+    margin: 12px 0 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #8a93b8;
+}
+
+.side-col .btns .full { grid-column: 1 / -1; }
+.side-col input[type="text"] { margin-top: 10px; }
+
+/* remove-hero button */
+.clear-btn {
+    width: 30px;
+    height: 32px;
+    padding: 0;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    color: #ff8a93;
+    background: transparent;
+    border: 1px solid #6e2a34;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.clear-btn:hover { color: #ffffff; background: #a3202c; border-color: #e0525e; }

@@ -1,0 +1,485 @@
+const heroes = [
+    { name: 'Aamon', img: 'Assets/HeroPick/aamon.png' },
+    { name: 'Akai', img: 'Assets/HeroPick/akai.png' },
+    { name: 'Aldous', img: 'Assets/HeroPick/aldous.png' },
+    { name: 'Alice', img: 'Assets/HeroPick/alice.png' },
+    { name: 'Alpha', img: 'Assets/HeroPick/alpha.png' },
+    { name: 'Alucard', img: 'Assets/HeroPick/alucard.png' },
+    { name: 'Angela', img: 'Assets/HeroPick/angela.png' },
+    { name: 'Argus', img: 'Assets/HeroPick/argus.png' },
+    { name: 'Arlot', img: 'Assets/HeroPick/arlot.png' },
+    { name: 'Atlas', img: 'Assets/HeroPick/atlas.png' },
+    { name: 'Aulus', img: 'Assets/HeroPick/aulus.png' },
+    { name: 'Aurora', img: 'Assets/HeroPick/aurora.png' },
+    { name: 'Badang', img: 'Assets/HeroPick/badang.png' },
+    { name: 'Balmond', img: 'Assets/HeroPick/balmond.png' },
+    { name: 'Bane', img: 'Assets/HeroPick/bane.png' },
+    { name: 'Barats', img: 'Assets/HeroPick/barats.png' },
+    { name: 'Baxia', img: 'Assets/HeroPick/baxia.png' },
+    { name: 'Beatrix', img: 'Assets/HeroPick/beatrix.png' },
+    { name: 'Beleric', img: 'Assets/HeroPick/beleric.png' },
+    { name: 'Benedetta', img: 'Assets/HeroPick/benedetta.png' },
+    { name: 'Brody', img: 'Assets/HeroPick/brody.png' },
+    { name: 'Bruno', img: 'Assets/HeroPick/bruno.png' },
+    { name: 'Carmila', img: 'Assets/HeroPick/carmila.png' },
+    { name: 'Cecilion', img: 'Assets/HeroPick/cecilion.png' },
+    { name: 'Chang\'e', img: 'Assets/HeroPick/chang_e.png' },
+    { name: 'Chip', img: 'Assets/HeroPick/chip.png' },
+    { name: 'Chou', img: 'Assets/HeroPick/chou.png' },
+    { name: 'Cici', img: 'Assets/HeroPick/cici.png' },
+    { name: 'Claude', img: 'Assets/HeroPick/claude.png' },
+    { name: 'Clint', img: 'Assets/HeroPick/clint.png' },
+    { name: 'Cyclops', img: 'Assets/HeroPick/cyclops.png' },
+    { name: 'Diggie', img: 'Assets/HeroPick/diggie.png' },
+    { name: 'Dori', img: 'Assets/HeroPick/dori.png' },
+    { name: 'Dyroth', img: 'Assets/HeroPick/dyroth.png' },
+    { name: 'Edith', img: 'Assets/HeroPick/edith.png' },
+    { name: 'Esmeralda', img: 'Assets/HeroPick/esmeralda.png' },
+    { name: 'Estes', img: 'Assets/HeroPick/estes.png' },
+    { name: 'Eudora', img: 'Assets/HeroPick/eudora.png' },
+    { name: 'Fanny', img: 'Assets/HeroPick/fanny.png' },
+    { name: 'Faramis', img: 'Assets/HeroPick/faramis.png' },
+    { name: 'Floryn', img: 'Assets/HeroPick/floryn.png' },
+    { name: 'Franco', img: 'Assets/HeroPick/franco.png' },
+    { name: 'Fredrin', img: 'Assets/HeroPick/fredrin.png' },
+    { name: 'Freya', img: 'Assets/HeroPick/freya.png' },
+    { name: 'Gatotkaca', img: 'Assets/HeroPick/gatotkaca.png' },
+    { name: 'Gloo', img: 'Assets/HeroPick/gloo.png' },
+    { name: 'Gord', img: 'Assets/HeroPick/gord.png' },
+    { name: 'Granger', img: 'Assets/HeroPick/granger.png' },
+    { name: 'Grock', img: 'Assets/HeroPick/grock.png' },
+    { name: 'Guinevere', img: 'Assets/HeroPick/guinevere.png' },
+    { name: 'Gusion', img: 'Assets/HeroPick/gusion.png' },
+    { name: 'Hanabi', img: 'Assets/HeroPick/hanabi.png' },
+    { name: 'Hanzo', img: 'Assets/HeroPick/hanzo.png' },
+    { name: 'Harith', img: 'Assets/HeroPick/harith.png' },
+    { name: 'Harley', img: 'Assets/HeroPick/harley.png' },
+    { name: 'Hayabusa', img: 'Assets/HeroPick/hayabusa.png' },
+    { name: 'Helcurt', img: 'Assets/HeroPick/helcurt.png' },
+    { name: 'Hilda', img: 'Assets/HeroPick/hilda.png' },
+    { name: 'Hirara', img: 'Assets/HeroPick/hirara.png' },
+    { name: 'Hylos', img: 'Assets/HeroPick/hylos.png' },
+    { name: 'Irithel', img: 'Assets/HeroPick/irithel.png' },
+    { name: 'Ixia', img: 'Assets/HeroPick/ixia.png' },
+    { name: 'Jawhead', img: 'Assets/HeroPick/jawhead.png' },
+    { name: 'Johnson', img: 'Assets/HeroPick/johnson.png' },
+    { name: 'Joy', img: 'Assets/HeroPick/joy.png' },
+    { name: 'Julian', img: 'Assets/HeroPick/julian.png' },
+    { name: 'Kadita', img: 'Assets/HeroPick/kadita.png' },
+    { name: 'Kagura', img: 'Assets/HeroPick/kagura.png' },
+    { name: 'Kaja', img: 'Assets/HeroPick/kaja.png' },
+    { name: 'Kalea', img: 'Assets/HeroPick/kalea.png' },
+    { name: 'Karina', img: 'Assets/HeroPick/karina.png' },
+    { name: 'Karrie', img: 'Assets/HeroPick/karrie.png' },
+    { name: 'Khaleed', img: 'Assets/HeroPick/khaleed.png' },
+    { name: 'Khufra', img: 'Assets/HeroPick/khufra.png' },
+    { name: 'Kimmy', img: 'Assets/HeroPick/kimmy.png' },
+    { name: 'Lancelot', img: 'Assets/HeroPick/lancelot.png' },
+    { name: 'Lukas', img: 'Assets/HeroPick/lukas.png' },
+    { name: 'Lapu Lapu', img: 'Assets/HeroPick/lapulapu.png' },
+    { name: 'Layla', img: 'Assets/HeroPick/layla.png' },
+    { name: 'Leomord', img: 'Assets/HeroPick/leomord.png' },
+    { name: 'Lesley', img: 'Assets/HeroPick/lesley.png' },
+    { name: 'Ling', img: 'Assets/HeroPick/ling.png' },
+    { name: 'Lolita', img: 'Assets/HeroPick/lolita.png' },
+    { name: 'Lunox', img: 'Assets/HeroPick/lunox.png' },
+    { name: 'Luo Yi', img: 'Assets/HeroPick/luoyi.png' },
+    { name: 'Lylia', img: 'Assets/HeroPick/lylia.png' },
+    { name: 'Marcel', img: 'Assets/HeroPick/marcel.png' },
+    { name: 'Martis', img: 'Assets/HeroPick/martis.png' },
+    { name: 'Masha', img: 'Assets/HeroPick/masha.png' },
+    { name: 'Mathilda', img: 'Assets/HeroPick/mathilda.png' },
+    { name: 'Melissa', img: 'Assets/HeroPick/melissa.png' },
+    { name: 'Minotaur', img: 'Assets/HeroPick/minotour.png' },
+    { name: 'Minsitthar', img: 'Assets/HeroPick/minsitthar.png' },
+    { name: 'Miya', img: 'Assets/HeroPick/miya.png' },
+    { name: 'Moskov', img: 'Assets/HeroPick/moskov.png' },
+    { name: 'Nana', img: 'Assets/HeroPick/nana.png' },
+    { name: 'Natalia', img: 'Assets/HeroPick/natalia.png' },
+    { name: 'Nathan', img: 'Assets/HeroPick/nathan.png' },
+    { name: 'Nolan', img: 'Assets/HeroPick/nolan.png' },
+    { name: 'Novaria', img: 'Assets/HeroPick/novaria.png' },
+    { name: 'Obsidia', img: 'Assets/HeroPick/obsidia.png' },
+    { name: 'Odette', img: 'Assets/HeroPick/odette.png' },
+    { name: 'Paquito', img: 'Assets/HeroPick/paquito.png' },
+    { name: 'Parsha', img: 'Assets/HeroPick/parsha.png' },
+    { name: 'Phoveus', img: 'Assets/HeroPick/phoveus.png' },
+    { name: 'Popol and Kupa', img: 'Assets/HeroPick/popolandkupa.png' },
+    { name: 'Rafaela', img: 'Assets/HeroPick/rafaela.png' },
+    { name: 'Roger', img: 'Assets/HeroPick/roger.png' },
+    { name: 'Ruby', img: 'Assets/HeroPick/ruby.png' },
+    { name: 'Saber', img: 'Assets/HeroPick/saber.png' },
+    { name: 'Selena', img: 'Assets/HeroPick/selena.png' },
+    { name: 'Silvanna', img: 'Assets/HeroPick/silvanna.png' },
+    { name: 'Sora', img: 'Assets/HeroPick/sora.png' },
+    { name: 'Sun', img: 'Assets/HeroPick/sun.png' },
+    { name: 'Suyou', img: 'Assets/HeroPick/suyou.png' },
+    { name: 'Terizla', img: 'Assets/HeroPick/terizla.png' },
+    { name: 'Thamuz', img: 'Assets/HeroPick/thamuz.png' },
+    { name: 'Tigreal', img: 'Assets/HeroPick/tigreal.png' },
+    { name: 'Uranus', img: 'Assets/HeroPick/uranus.png' },
+    { name: 'Vale', img: 'Assets/HeroPick/vale.png' },
+    { name: 'Valentina', img: 'Assets/HeroPick/valentina.png' },
+    { name: 'Valir', img: 'Assets/HeroPick/valir.png' },
+    { name: 'Vexana', img: 'Assets/HeroPick/vexana.png' },
+    { name: 'Wanwan', img: 'Assets/HeroPick/wanwan.png' },
+    { name: 'Xavier', img: 'Assets/HeroPick/xavier.png' },
+    { name: 'Xborg', img: 'Assets/HeroPick/xborg.png' },
+    { name: 'Yin', img: 'Assets/HeroPick/yin.png' },
+    { name: 'Yisunshin', img: 'Assets/HeroPick/yisunshin.png' },
+    { name: 'Yuzhong', img: 'Assets/HeroPick/yuzhong.png' },
+    { name: 'Yve', img: 'Assets/HeroPick/yve.png' },
+    { name: 'Zetian', img: 'Assets/HeroPick/zetian.png' },
+    { name: 'Zhask', img: 'Assets/HeroPick/zhask.png' },
+    { name: 'Zhuxin', img: 'Assets/HeroPick/zhuxin.png' },
+    { name: 'Zilong', img: 'Assets/HeroPick/zilong.png' }
+];
+
+/* =====================================================================
+   MLBB DRAFT PICK HUD  -  script.js
+   Slot numbers:  1-5 blue picks | 6-10 blue bans | 11-15 red picks | 16-20 red bans
+   ===================================================================== */
+
+const TOTAL_SLOTS = 20;
+const $ = (id) => document.getElementById(id);
+
+/* ---------------------------------------------------------------------
+   HERO DROPDOWN
+--------------------------------------------------------------------- */
+function closeAllDropdowns() {
+    for (let i = 1; i <= TOTAL_SLOTS; i++) $(`dropdown-items-${i}`).innerHTML = '';
+}
+
+function filterDropdown(id) {
+    const query = $(`search-${id}`).value.trim().toLowerCase();
+    const list = $(`dropdown-items-${id}`);
+    closeAllDropdowns();
+
+    heroes
+        .filter(hero => hero.name.toLowerCase().includes(query))
+        // names that START with the typed text come first
+        .sort((a, b) => {
+            const aStart = a.name.toLowerCase().startsWith(query) ? 0 : 1;
+            const bStart = b.name.toLowerCase().startsWith(query) ? 0 : 1;
+            return aStart - bStart || a.name.localeCompare(b.name);
+        })
+        .forEach(hero => {
+            const item = document.createElement('div');
+            item.className = 'dropdown-item';
+            item.textContent = hero.name;
+            item.onclick = () => selectHero(hero, id);
+            list.appendChild(item);
+        });
+}
+
+function setupDropdowns() {
+    for (let i = 1; i <= TOTAL_SLOTS; i++) {
+        const input = $(`search-${i}`);
+        input.addEventListener('focus', () => filterDropdown(i));
+        input.addEventListener('input', () => filterDropdown(i));
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const first = $(`dropdown-items-${i}`).querySelector('.dropdown-item');
+                if (first) first.click();
+            } else if (e.key === 'Escape') {
+                closeAllDropdowns();
+            }
+        });
+    }
+    // click anywhere else = close the list
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.dropdown-container')) closeAllDropdowns();
+    });
+}
+
+/* ---------------------------------------------------------------------
+   SHOW / RESET HERO ON A CARD
+--------------------------------------------------------------------- */
+function selectHero(hero, id) {
+    const display = $(`image-display-${id}`);
+    const existing = display.querySelector('img');
+
+    $(`search-${id}`).value = hero.name;
+    $(`dropdown-items-${id}`).innerHTML = '';
+
+    if (existing) {
+        existing.classList.add('fly-out');          // old hero flies out first
+        fadeOutTag(id);                             // and its name fades out
+        setTimeout(() => updateHeroImage(hero, id), 500);
+    } else {
+        updateHeroImage(hero, id);
+    }
+}
+
+function updateHeroImage(hero, id) {
+    const display = $(`image-display-${id}`);
+    const tag = $(`hero-tag-${id}`);            // only exists on pick cards
+
+    display.innerHTML = '';
+    const img = document.createElement('img');
+    img.src = hero.img;
+    img.alt = hero.name;
+    img.className = 'fly-in';
+    img.onerror = () => { img.style.visibility = 'hidden'; }; // image file missing: keep card clean
+    display.appendChild(img);
+
+    if (tag) {
+        tag.innerHTML = '';
+        const name = document.createElement('span');
+        name.textContent = hero.name;
+        tag.appendChild(name);
+        void tag.offsetWidth;                   // restart the transition
+        tag.classList.add('visible');           // name fades in
+    }
+}
+
+// fade the vertical name out (picks only)
+function fadeOutTag(id) {
+    const tag = $(`hero-tag-${id}`);
+    if (tag) tag.classList.remove('visible');
+}
+
+function clearSlot(id) {
+    $(`search-${id}`).value = '';
+    $(`image-display-${id}`).innerHTML = '';
+    $(`dropdown-items-${id}`).innerHTML = '';
+    const tag = $(`hero-tag-${id}`);
+    if (tag) {
+        tag.classList.remove('visible');
+        tag.innerHTML = '';
+    }
+}
+
+// remove ONE pick / ban (the x button next to each box)
+function removeHero(id) {
+    const img = $(`image-display-${id}`).querySelector('img');
+    fadeOutTag(id);
+    if (img) {
+        img.classList.add('fly-out');
+        setTimeout(() => clearSlot(id), 500);   // wait for the fly-out + fade-out
+    } else {
+        clearSlot(id);
+    }
+}
+
+function resetAllDropdowns() {
+    for (let i = 1; i <= TOTAL_SLOTS; i++) {
+        const img = $(`image-display-${i}`).querySelector('img');
+        if (img) img.classList.add('fly-out');
+        fadeOutTag(i);
+        setTimeout(() => clearSlot(i), 500);     // wait for the fly-out animation
+    }
+}
+
+/* ---------------------------------------------------------------------
+   NICKNAMES
+--------------------------------------------------------------------- */
+function updateOutput() {
+    for (let i = 1; i <= 10; i++) {
+        $('output' + i).textContent = $('input' + i).value.trim();
+    }
+}
+
+function resetInputs() {
+    for (let i = 1; i <= 10; i++) {
+        $('input' + i).value = '';
+        $('output' + i).textContent = '';
+    }
+}
+
+// swap nicknames 1-5 with 6-10
+function switchInputs() {
+    for (let i = 1; i <= 5; i++) {
+        const a = $('input' + i);
+        const b = $('input' + (i + 5));
+        [a.value, b.value] = [b.value, a.value];
+    }
+    updateOutput();
+}
+
+/* ---------------------------------------------------------------------
+   TEAM NAMES, LOGOS AND WINS
+--------------------------------------------------------------------- */
+const DEFAULT_LOGO_1 = $('image1').src;
+const DEFAULT_LOGO_2 = $('image2').src;
+
+function swapContent() {
+    const img1 = $('image1');
+    const img2 = $('image2');
+    [img1.src, img2.src] = [img2.src, img1.src];
+
+    const t1 = $('teamNameDisplay1');
+    const t2 = $('teamNameDisplay2');
+    [t1.textContent, t2.textContent] = [t2.textContent, t1.textContent];
+}
+
+function loadImage(event, imgId) {
+    const file = event.target.files[0];
+    if (!file) return;
+    $(imgId).src = URL.createObjectURL(file);
+    $((imgId === 'image1' ? 'file1' : 'file2') + '-name').textContent = file.name;
+}
+
+function updateTeamName() {
+    $('teamNameDisplay1').textContent = $('team1').value;
+    $('teamNameDisplay2').textContent = $('team2').value;
+}
+
+function toggleImage(imageId) {
+    const image = $(imageId);
+    const checkbox = $('checkbox' + imageId.slice(-1));
+    image.style.display = checkbox.checked ? 'block' : 'none';
+}
+
+function resetContent() {
+    $('team1').value = 'Team 1';
+    $('team2').value = 'Team 2';
+    updateTeamName();
+
+    $('image1').src = DEFAULT_LOGO_1;
+    $('image2').src = DEFAULT_LOGO_2;
+    $('file1').value = '';
+    $('file2').value = '';
+    $('file1-name').textContent = 'No file chosen';
+    $('file2-name').textContent = 'No file chosen';
+
+    for (let i = 1; i <= 6; i++) {
+        $('checkbox' + i).checked = false;
+        $('extraImage' + i).style.display = 'none';
+    }
+}
+
+// swap team names, team logos and win marks (blue <-> red)
+function switchAll() {
+    const team1 = $('team1');
+    const team2 = $('team2');
+    [team1.value, team2.value] = [team2.value, team1.value];
+    updateTeamName();
+
+    const img1 = $('image1');
+    const img2 = $('image2');
+    [img1.src, img2.src] = [img2.src, img1.src];
+
+    const n1 = $('file1-name');
+    const n2 = $('file2-name');
+    [n1.textContent, n2.textContent] = [n2.textContent, n1.textContent];
+
+    for (let i = 1; i <= 3; i++) {
+        const boxA = $('checkbox' + i);
+        const boxB = $('checkbox' + (i + 3));
+        [boxA.checked, boxB.checked] = [boxB.checked, boxA.checked];
+        $('extraImage' + i).style.display = boxA.checked ? 'block' : 'none';
+        $('extraImage' + (i + 3)).style.display = boxB.checked ? 'block' : 'none';
+    }
+}
+
+// tournament name -> HUD
+$('tournamentnamemid').addEventListener('input', function () {
+    $('tournamentnameOutput').textContent = this.value;
+});
+
+/* ---------------------------------------------------------------------
+   TIMER / PHASES
+--------------------------------------------------------------------- */
+const phases = [
+    { type: "Blue Ban Phase",  direction: "Assets/Other/Left.gif" },
+    { type: "Red Ban Phase",   direction: "Assets/Other/Right.gif" },
+    { type: "Blue Ban Phase",  direction: "Assets/Other/Left.gif" },
+    { type: "Red Ban Phase",   direction: "Assets/Other/Right.gif" },
+    { type: "Blue Ban Phase",  direction: "Assets/Other/Left.gif" },
+    { type: "Red Ban Phase",   direction: "Assets/Other/Right.gif" },
+    { type: "Blue Pick Phase", direction: "Assets/Other/Left.gif" },
+    { type: "Red Pick Phase",  direction: "Assets/Other/Right.gif" },
+    { type: "Blue Pick Phase", direction: "Assets/Other/Left.gif" },
+    { type: "Red Pick Phase",  direction: "Assets/Other/Right.gif" },
+    { type: "Red Ban Phase",   direction: "Assets/Other/Right.gif" },
+    { type: "Blue Ban Phase",  direction: "Assets/Other/Left.gif" },
+    { type: "Red Ban Phase",   direction: "Assets/Other/Right.gif" },
+    { type: "Blue Ban Phase",  direction: "Assets/Other/Left.gif" },
+    { type: "Red Pick Phase",  direction: "Assets/Other/Right.gif" },
+    { type: "Blue Pick Phase", direction: "Assets/Other/Left.gif" },
+    { type: "Red Pick Phase",  direction: "Assets/Other/Right.gif" },
+];
+
+let currentPhaseIndex = 0;   // current phase
+let timer = 60;              // seconds per phase
+let timerInterval;
+let timerRunning = false;
+
+const phaseElement = $('phase');
+const arrowElement = $('arrow');
+const timerElement = $('timer');
+const startButton = $('start');
+const stopButton = $('stop');
+const nextPhaseButton = $('nextPhase');
+const resetButton = $('reset');
+
+function updateUI() {
+    if (currentPhaseIndex < phases.length) {
+        const currentPhase = phases[currentPhaseIndex];
+        phaseElement.textContent = currentPhase.type;
+        arrowElement.src = currentPhase.direction;
+        timerElement.textContent = timer;
+        nextPhaseButton.disabled = false;
+    } else {
+        phaseElement.textContent = "Finalizing";
+        arrowElement.src = "Assets/Other/Adjustment.gif";
+        timerElement.textContent = "VS";
+        nextPhaseButton.disabled = true;
+    }
+}
+
+function startTimer() {
+    if (!timerRunning) {
+        timerRunning = true;
+        timerInterval = setInterval(() => {
+            if (timer > 0) {
+                timer--;
+                timerElement.textContent = timer;
+            } else {
+                clearInterval(timerInterval);
+                timerRunning = false;
+                moveToNextPhase();
+            }
+        }, 1000);
+    }
+}
+
+function stopTimer() {
+    clearInterval(timerInterval);
+    timerRunning = false;
+}
+
+function moveToNextPhase() {
+    if (currentPhaseIndex < phases.length) {
+        currentPhaseIndex++;
+        updateUI();
+        if (currentPhaseIndex < phases.length) {
+            timer = 60;
+            startTimer();
+        }
+    }
+}
+
+function reset() {
+    clearInterval(timerInterval);
+    currentPhaseIndex = 0;
+    timer = 60;
+    timerRunning = false;
+    updateUI();
+}
+
+startButton.addEventListener('click', startTimer);
+stopButton.addEventListener('click', stopTimer);
+nextPhaseButton.addEventListener('click', () => {
+    stopTimer();
+    moveToNextPhase();
+});
+resetButton.addEventListener('click', reset);
+
+/* ---------------------------------------------------------------------
+   START
+--------------------------------------------------------------------- */
+setupDropdowns();
+updateUI();

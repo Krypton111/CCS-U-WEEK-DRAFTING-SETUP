@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MLBB DRAFT AND BAN TOOL (NO API)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ====================== HUD (stream capture area) ====================== -->
+
+<!-- Top row: team names, bans, tournament name -->
+<div class="ban">
+
+    <div class="teamnameblue">
+        <div class="team-name-display" id="teamNameDisplay1">Blue Side</div>
+    </div>
+
+    <div class="ban1 blue" id="slot-6">
+        <div id="image-display-6" class="image-display"></div>
+    </div>
+    <div class="ban1 blue" id="slot-7">
+        <div id="image-display-7" class="image-display"></div>
+    </div>
+    <div class="ban1 blue" id="slot-8">
+        <div id="image-display-8" class="image-display"></div>
+    </div>
+    <div class="ban1 blue" id="slot-9">
+        <div id="image-display-9" class="image-display"></div>
+    </div>
+    <div class="ban1 blue" id="slot-10">
+        <div id="image-display-10" class="image-display"></div>
+    </div>
+
+    <div class="tournamentname">
+        <p id="tournamentnameOutput" class="tournamentnamemid"></p>
+    </div>
+
+    <div class="ban1 red" id="slot-20">
+        <div id="image-display-20" class="image-display"></div>
+    </div>
+    <div class="ban1 red" id="slot-19">
+        <div id="image-display-19" class="image-display"></div>
+    </div>
+    <div class="ban1 red" id="slot-18">
+        <div id="image-display-18" class="image-display"></div>
+    </div>
+    <div class="ban1 red" id="slot-17">
+        <div id="image-display-17" class="image-display"></div>
+    </div>
+    <div class="ban1 red" id="slot-16">
+        <div id="image-display-16" class="image-display"></div>
+    </div>
+
+    <div class="teamnamered">
+        <div class="team-name-display" id="teamNameDisplay2">Red Side</div>
+    </div>
+
+</div>
+
+<!-- Pick row -->
+<div class="pick">
+
+    <div class="pick1 blue" id="slot-1">
+        <div id="image-display-1" class="image-display"></div>
+        <div class="hero-tag" id="hero-tag-1"></div>
+    </div>
+    <div class="pick1 blue" id="slot-2">
+        <div id="image-display-2" class="image-display"></div>
+        <div class="hero-tag" id="hero-tag-2"></div>
+    </div>
+    <div class="pick1 blue" id="slot-3">
+        <div id="image-display-3" class="image-display"></div>
+        <div class="hero-tag" id="hero-tag-3"></div>
+    </div>
+    <div class="pick1 blue" id="slot-4">
+        <div id="image-display-4" class="image-display"></div>
+        <div class="hero-tag" id="hero-tag-4"></div>
+    </div>
+    <div class="pick1 blue" id="slot-5">
+        <div id="image-display-5" class="image-display"></div>
+        <div class="hero-tag" id="hero-tag-5"></div>
+    </div>
+
+    <!-- Centre info panel -->
+    <div class="tournamentinfo">
+        <div class="tournamentlogo">
+            <img class="logoprop" src="Assets/Other/tournamentlogo.png" alt="">
+        </div>
+
+        <div class="phase" id="phase"></div>
+
+        <div class="bluevsred">
+            <div class="bluelogo">
+                <div class="image-container">
+                    <img id="image1" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%23ffffff' fill-opacity='.08' stroke='%23ffffff' stroke-opacity='.4' stroke-width='3' stroke-dasharray='6 5'/%3E%3Ctext x='50' y='58' font-family='Arial' font-size='22' font-weight='700' text-anchor='middle' fill='%23ffffff' fill-opacity='.65'%3ELOGO%3C/text%3E%3C/svg%3E" alt="Blue team logo" onclick="swapContent()">
+                </div>
+            </div>
+
+            <div class="vslogo">
+                <div class="timer" id="timer">60</div>
+                <div class="direction" id="direction">
+                    <img id="arrow" src="Assets/Other/Adjustment.gif" alt="Arrow">
+                </div>
+            </div>
+
+            <div class="redlogo">
+                <div class="image-container">
+                    <img id="image2" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%23ffffff' fill-opacity='.08' stroke='%23ffffff' stroke-opacity='.4' stroke-width='3' stroke-dasharray='6 5'/%3E%3Ctext x='50' y='58' font-family='Arial' font-size='22' font-weight='700' text-anchor='middle' fill='%23ffffff' fill-opacity='.65'%3ELOGO%3C/text%3E%3C/svg%3E" alt="Red team logo" onclick="swapContent()">
+                </div>
+            </div>
+        </div>
+
+        <div class="winlose">
+            <div class="win1">
+                <div class="w"><div class="wimg"><img id="extraImage1" src="Assets/Other/win.png" alt="Win 1"></div></div>
+                <div class="w"><div class="wimg"><img id="extraImage2" src="Assets/Other/win.png" alt="Win 2"></div></div>
+                <div class="w"><div class="wimg"><img id="extraImage3" src="Assets/Other/win.png" alt="Win 3"></div></div>
+            </div>
+
+            <div class="midwin"></div>
+
+            <div class="win1">
+                <div class="w"><div class="wimg"><img id="extraImage6" src="Assets/Other/win.png" alt="Win 6"></div></div>
+                <div class="w"><div class="wimg"><img id="extraImage5" src="Assets/Other/win.png" alt="Win 5"></div></div>
+                <div class="w"><div class="wimg"><img id="extraImage4" src="Assets/Other/win.png" alt="Win 4"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="pick1 red" id="slot-15">
+        <div id="image-display-15" class="image-display"></div>
+        <div class="hero-tag" id="hero-tag-15"></div>
+    </div>
+    <div class="pick1 red" id="slot-14">
+        <div id="image-display-14" class="image-display"></div>
+        <div class="hero-tag" id="hero-tag-14"></div>
+    </div>
+    <div class="pick1 red" id="slot-13">
+        <div id="image-display-13" class="image-display"></div>
+        <div class="hero-tag" id="hero-tag-13"></div>
+    </div>
+    <div class="pick1 red" id="slot-12">
+        <div id="image-display-12" class="image-display"></div>
+        <div class="hero-tag" id="hero-tag-12"></div>
+    </div>
+    <div class="pick1 red" id="slot-11">
+        <div id="image-display-11" class="image-display"></div>
+        <div class="hero-tag" id="hero-tag-11"></div>
+    </div>
+</div>
+
+<!-- Nickname bars -->
+<div class="bottom">
+    <div class="nameholder blue"><p id="output1"></p></div>
+    <div class="nameholder blue"><p id="output2"></p></div>
+    <div class="nameholder blue"><p id="output3"></p></div>
+    <div class="nameholder blue"><p id="output4"></p></div>
+    <div class="nameholder blue"><p id="output5"></p></div>
+    <div class="infobottom"></div>
+    <div class="nameholder red"><p id="output10"></p></div>
+    <div class="nameholder red"><p id="output9"></p></div>
+    <div class="nameholder red"><p id="output8"></p></div>
+    <div class="nameholder red"><p id="output7"></p></div>
+    <div class="nameholder red"><p id="output6"></p></div>
+</div>
+
+
+<!-- ====================== HANDLER PANEL ====================== -->
+<div class="handler">
+
+    <div class="panels">
+
+    <section class="card blue team-card">
+        <h2>BLUE SIDE</h2>
+        <div class="meta">
+            <input type="text" id="team1" placeholder="Blue Side team name" oninput="updateTeamName()">
+            <div class="wins"><span class="label">Wins</span><label class="chip"><input type="checkbox" id="checkbox1" onclick="toggleImage('extraImage1')"><span>1</span></label><label class="chip"><input type="checkbox" id="checkbox2" onclick="toggleImage('extraImage2')"><span>2</span></label><label class="chip"><input type="checkbox" id="checkbox3" onclick="toggleImage('extraImage3')"><span>3</span></label></div>
+            <div class="file-line">
+                <label class="file-btn">Team logo<input type="file" id="file1" accept="image/*" hidden onchange="loadImage(event, 'image1')"></label>
+                <span class="file-name" id="file1-name">No file chosen</span>
+            </div>
+        </div>
+        <div class="row head"><span></span><span>Nickname</span><span class="wide">Pick</span><span class="wide">Ban</span></div>
+            <div class="row">
+                <span class="idx">1</span>
+                <input type="text" id="input1" placeholder="Player 1" oninput="updateOutput()">
+                <div class="dropdown-container"><input type="text" class="dropdown" id="search-1" placeholder="Pick 1" autocomplete="off"><div id="dropdown-items-1" class="dropdown-items"></div></div>
+                <button type="button" class="clear-btn" onclick="removeHero(1)" title="Remove this hero">&#10005;</button>
+                <div class="dropdown-container"><input type="text" class="dropdown" id="search-6" placeholder="Ban 1" autocomplete="off"><div id="dropdown-items-6" class="dropdown-items"></div></div>
+                <button type="button" class="clear-btn" onclick="removeHero(6)" title="Remove this hero">&#10005;</button>
+            </div>
+            <div class="row">
+                <span class="idx">2</span>
+                <input type="text" id="input2" placeholder="Player 2" oninput="updateOutput()">
+                <div class="dropdown-container"><input type="text" class="dropdown" id="search-2" placeholder="Pick 2" autocomplete="off"><div id="dropdown-items-2" class="dropdown-items"></div></div>
+                <button type="button" class="clear-btn" onclick="removeHero(2)" title="Remove this hero">&#10005;</button>
+                <div class="dropdown-container"><input type="text" class="dropdown" id="search-7" placeholder="Ban 2" autocomplete="off"><div id="dropdown-items-7" class="dropdown-items"></div></div>
+                <button type="button" class="clear-btn" onclick="removeHero(7)" title="Remove this hero">&#10005;</button>
+            </div>
+            <div class="row">
+                <span class="idx">3</span>
+                <input type="text" id="input3" placeholder="Player 3" oninput="updateOutput()">
+                <div class="dropdown-container"><input type="text" class="dropdown" id="search-3" placeholder="Pick 3" autocomplete="off"><div id="dropdown-items-3" class="dropdown-items"></div></div>
+                <button type="button" class="clear-btn" onclick="removeHero(3)" title="Remove this hero">&#10005;</button>
+                <div class="dropdown-container"><input type="text" class="dropdown" id="search-8" placeholder="Ban 3" autocomplete="off"><div id="dropdown-items-8" class="dropdown-items"></div></div>
+                <button type="button" class="clear-btn" onclick="removeHero(8)" title="Remove this hero">&#10005;</button>
+            </div>
+            <div class="row">
+                <span class="idx">4</span>
+                <input type="text" id="input4" placeholder="Player 4" oninput="updateOutput()">
+                <div class="dropdown-container"><input type="text" class="dropdown" id="search-4" placeholder="Pick 4" autocomplete="off"><div id="dropdown-items-4" class="dropdown-items"></div></div>
+                <button type="button" class="clear-btn" onclick="removeHero(4)" title="Remove this hero">&#10005;</button>
+                <div class="dropdown-container"><input type="text" class="dropdown" id="search-9" placeholder="Ban 4" autocomplete="off"><div id="dropdown-items-9" class="dropdown-items"></div></div>
+                <button type="button" class="clear-btn" onclick="removeHero(9)" title="Remove this hero">&#10005;</button>
+            </div>
+            <div class="row">
+                <span class="idx">5</span>
+                <input type="text" id="input5" placeholder="Player 5" oninput="updateOutput()">
+                <div class="dropdown-container"><input type="text" class="dropdown" id="search-5" placeholder="Pick 5" autocomplete="off"><div id="dropdown-items-5" class="dropdown-items"></div></div>
+                <button type="button" class="clear-btn" onclick="removeHero(5)" title="Remove this hero">&#10005;</button>
+                <div class="dropdown-container"><input type="text" class="dropdown" id="search-10" placeholder="Ban 5" autocomplete="off"><div id="dropdown-items-10" class="dropdown-items"></div></div>
+                <button type="button" class="clear-btn" onclick="removeHero(10)" title="Remove this hero">&#10005;</button>
+            </div>
+    </section>
+
+    <section class="card red team-card">
+        <h2>RED SIDE</h2>
+        <div class="meta">
+            <input type="text" id="team2" placeholder="Red Side team name" oninput="updateTeamName()">
+            <div class="wins"><span class="label">Wins</span><label class="chip"><input type="checkbox" id="checkbox4" onclick="toggleImage('extraImage4')"><span>1</span></label><label class="chip"><input type="checkbox" id="checkbox5" onclick="toggleImage('extraImage5')"><span>2</span></label><label class="chip"><input type="checkbox" id="checkbox6" onclick="toggleImage('extraImage6')"><span>3</span></label></div>
+            <div class="file-line">
+                <label class="file-btn">Team logo<input type="file" id="file2" accept="image/*" hidden onchange="loadImage(event, 'image2')"></label>
+                <span class="file-name" id="file2-name">No file chosen</span>
+            </div>
+        </div>
+        <div class="row head"><span></span><span>Nickname</span><span class="wide">Pick</span><span class="wide">Ban</span></div>
+            <div class="row">
+                <span class="idx">1</span>
+                <input type="text" id="input6" placeholder="Player 1" oninput="updateOutput()">
+                <div class="dropdown-container"><input type="text" class="dropdown" id="search-11" placeholder="Pick 1" autocomplete="off"><div id="dropdown-items-11" class="dropdown-items"></div></div>
+                <button type="button" class="clear-btn" onclick="removeHero(11)" title="Remove this hero">&#10005;</button>
+                <div class="dropdown-container"><input type="text" class="dropdown" id="search-16" placeholder="Ban 1" autocomplete="off"><div id="dropdown-items-16" class="dropdown-items"></div></div>
+                <button type="button" class="clear-btn" onclick="removeHero(16)" title="Remove this hero">&#10005;</button>
+            </div>
+            <div class="row">
+                <span class="idx">2</span>
+                <input type="text" id="input7" placeholder="Player 2" oninput="updateOutput()">
+                <div class="dropdown-container"><input type="text" class="dropdown" id="search-12" placeholder="Pick 2" autocomplete="off"><div id="dropdown-items-12" class="dropdown-items"></div></div>
+                <button type="button" class="clear-btn" onclick="removeHero(12)" title="Remove this hero">&#10005;</button>
+                <div class="dropdown-container"><input type="text" class="dropdown" id="search-17" placeholder="Ban 2" autocomplete="off"><div id="dropdown-items-17" class="dropdown-items"></div></div>
+                <button type="button" class="clear-btn" onclick="removeHero(17)" title="Remove this hero">&#10005;</button>
+            </div>
+            <div class="row">
+                <span class="idx">3</span>
+                <input type="text" id="input8" placeholder="Player 3" oninput="updateOutput()">
+                <div class="dropdown-container"><input type="text" class="dropdown" id="search-13" placeholder="Pick 3" autocomplete="off"><div id="dropdown-items-13" class="dropdown-items"></div></div>
+                <button type="button" class="clear-btn" onclick="removeHero(13)" title="Remove this hero">&#10005;</button>
+                <div class="dropdown-container"><input type="text" class="dropdown" id="search-18" placeholder="Ban 3" autocomplete="off"><div id="dropdown-items-18" class="dropdown-items"></div></div>
+                <button type="button" class="clear-btn" onclick="removeHero(18)" title="Remove this hero">&#10005;</button>
+            </div>
+            <div class="row">
+                <span class="idx">4</span>
+                <input type="text" id="input9" placeholder="Player 4" oninput="updateOutput()">
+                <div class="dropdown-container"><input type="text" class="dropdown" id="search-14" placeholder="Pick 4" autocomplete="off"><div id="dropdown-items-14" class="dropdown-items"></div></div>
+                <button type="button" class="clear-btn" onclick="removeHero(14)" title="Remove this hero">&#10005;</button>
+                <div class="dropdown-container"><input type="text" class="dropdown" id="search-19" placeholder="Ban 4" autocomplete="off"><div id="dropdown-items-19" class="dropdown-items"></div></div>
+                <button type="button" class="clear-btn" onclick="removeHero(19)" title="Remove this hero">&#10005;</button>
+            </div>
+            <div class="row">
+                <span class="idx">5</span>
+                <input type="text" id="input10" placeholder="Player 5" oninput="updateOutput()">
+                <div class="dropdown-container"><input type="text" class="dropdown" id="search-15" placeholder="Pick 5" autocomplete="off"><div id="dropdown-items-15" class="dropdown-items"></div></div>
+                <button type="button" class="clear-btn" onclick="removeHero(15)" title="Remove this hero">&#10005;</button>
+                <div class="dropdown-container"><input type="text" class="dropdown" id="search-20" placeholder="Ban 5" autocomplete="off"><div id="dropdown-items-20" class="dropdown-items"></div></div>
+                <button type="button" class="clear-btn" onclick="removeHero(20)" title="Remove this hero">&#10005;</button>
+            </div>
+    </section>
+
+        <div class="side-col">
+
+            <section class="card gold">
+                <h2>CONTROL</h2>
+                <div class="btns">
+                    <button type="button" class="btn danger" onclick="resetAllDropdowns()">Reset Picks</button>
+                    <button type="button" class="btn" onclick="resetInputs()">Reset Nicks</button>
+                    <button type="button" class="btn" onclick="switchInputs()">Switch Nicknames</button>
+                    <button type="button" class="btn primary" onclick="switchAll()">Switch Teams</button>
+                    <button type="button" class="btn full" onclick="resetContent()">Reset Teams</button>
+                </div>
+                <input type="text" id="tournamentnamemid" placeholder="Tournament / match name">
+            </section>
+
+            <section class="card gold">
+                <h2>TIMER CONTROL</h2>
+                <div class="btns">
+                    <button type="button" class="btn gold" id="start">Start</button>
+                    <button type="button" class="btn danger" id="stop">Stop</button>
+                    <button type="button" class="btn primary" id="nextPhase">Next Phase</button>
+                    <button type="button" class="btn" id="reset">Reset Timer</button>
+                </div>
+                <p class="hint">
+                    Click a Pick / Ban box, type a hero name and press <b>Enter</b> (or click a name in the list).
+                    Use the <b>&#10005;</b> button to remove a single hero.
+                </p>
+            </section>
+
+        </div>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
