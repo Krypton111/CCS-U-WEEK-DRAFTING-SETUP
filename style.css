@@ -681,3 +681,33 @@ body.lol-mode .pick1 .image-display img {
     object-fit: cover;
     object-position: center 18%;
 }
+
+/* Spell artwork in the player controls and draft HUD */
+.spell-control-icon {
+    display: block;
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    border-radius: 7px;
+    border: 1px solid rgba(255,226,122,.55);
+    background: rgba(0,0,0,.28);
+}
+.spell-tag {
+    display: none;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 5px;
+}
+.spell-tag.visible { display: flex; }
+.spell-tag-icon {
+    display: block;
+    width: 25px;
+    height: 25px;
+    flex: 0 0 25px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+.spell-tag span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

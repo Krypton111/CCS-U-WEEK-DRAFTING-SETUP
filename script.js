@@ -142,6 +142,19 @@ const spellCatalogs = {
  mlbb: ['Arrival','Aegis','Execute','Flameshot','Flicker','Inspire','Petrify','Purify','Retribution','Sprint','Vengeance'],
  lol: ['Barrier','Cleanse','Exhaust','Flash','Ghost','Heal','Ignite','Smite','Teleport']
 };
+const spellImages = { mlbb: {}, lol: {} };
+const mlbbSpellColors = {
+ Arrival:'#2879d0',Aegis:'#d4a62d',Execute:'#d94b24',Flameshot:'#e85b24',
+ Flicker:'#d2a63b',Inspire:'#b66b28',Petrify:'#376b9c',Purify:'#35a96c',
+ Retribution:'#7553b7',Sprint:'#268bc3',Vengeance:'#3976c9'
+};
+function makeMlbbSpellIcon(name) {
+ const color=mlbbSpellColors[name]||'#64748b';
+ const initials=name==='Flameshot'?'F':name==='Retribution'?'R':name[0];
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><radialGradient id="g"><stop stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs><circle cx="32" cy="32" r="30" fill="${color}" stroke="#f5d98a" stroke-width="2"/><circle cx="32" cy="32" r="25" fill="url(#g)" stroke="#fff" stroke-opacity=".35"/><path d="M32 8 38 25 56 32 38 39 32 56 25 39 8 32 25 25Z" fill="#fff" fill-opacity=".17"/><text x="32" y="41" text-anchor="middle" font-family="Arial" font-size="27" font-weight="bold" fill="#fff" stroke="#182047" stroke-width="1.2" paint-order="stroke">${initials}</text></svg>`;
+ return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
+}
+spellCatalogs.mlbb.forEach(name=>spellImages.mlbb[name]=makeMlbbSpellIcon(name));
 const fallbackLeagueChampions = [
 "Aatrox","Ahri","Akali","Akshan","Alistar","Ambessa","Amumu","Anivia","Annie","Aphelios","Ashe","Aurelion Sol","Aurora","Azir","Bard","Bel'Veth","Blitzcrank","Brand","Braum","Briar","Caitlyn","Camille","Cassiopeia","Cho'Gath","Corki","Darius","Diana","Dr. Mundo","Draven","Ekko","Elise","Evelynn","Ezreal","Fiddlesticks","Fiora","Fizz","Galio","Gangplank","Garen","Gnar","Gragas","Graves","Gwen","Hecarim","Heimerdinger","Hwei","Illaoi","Irelia","Ivern","Janna","Jarvan IV","Jax","Jayce","Jhin","Jinx","Kai'Sa","Kalista","Karma","Karthus","Kassadin","Katarina","Kayle","Kayn","Kennen","Kha'Zix","Kindred","Kled","Kog'Maw","LeBlanc","Lee Sin","Leona","Lillia","Lissandra","Lucian","Lulu","Lux","Malphite","Malzahar","Maokai","Master Yi","Mel","Milio","Miss Fortune","Mordekaiser","Morgana","Naafiri","Nami","Nasus","Nautilus","Neeko","Nidalee","Nilah","Nocturne","Nunu & Willump","Olaf","Orianna","Ornn","Pantheon","Poppy","Pyke","Qiyana","Quinn","Rakan","Rammus","Rek'Sai","Rell","Renata Glasc","Renekton","Rengar","Riven","Rumble","Ryze","Samira","Sejuani","Senna","Seraphine","Sett","Shaco","Shen","Shyvana","Singed","Sion","Sivir","Skarner","Smolder","Sona","Soraka","Swain","Sylas","Syndra","Tahm Kench","Taliyah","Talon","Taric","Teemo","Thresh","Tristana","Trundle","Tryndamere","Twisted Fate","Twitch","Udyr","Urgot","Varus","Vayne","Veigar","Vel'Koz","Vex","Vi","Viego","Viktor","Vladimir","Volibear","Warwick","Wukong","Xayah","Xerath","Xin Zhao","Yasuo","Yone","Yorick","Yuumi","Zac","Zed","Zeri","Ziggs","Zilean","Zoe","Zyra"
 ];
@@ -153,6 +166,15 @@ async function loadLeagueChampions() {
   const cr = await fetch(`https://ddragon.leagueoflegends.com/cdn/${version}/data/en_US/champion.json`);
   if (!cr.ok) throw new Error('Data Dragon champion request failed');
   const data = await cr.json();
+  const sr = await fetch(`https://ddragon.leagueoflegends.com/cdn/${version}/data/en_US/summoner.json`);
+  if (sr.ok) {
+   const spellData = await sr.json();
+   Object.values(spellData.data).forEach(spell => {
+    const clean = spell.name.toLowerCase().replace(/[^a-z]/g,'');
+    const match = spellCatalogs.lol.find(name => name.toLowerCase().replace(/[^a-z]/g,'') === clean);
+    if (match) spellImages.lol[match] = `https://ddragon.leagueoflegends.com/cdn/${version}/img/spell/${spell.image.full}`;
+   });
+  }
   leagueChampions = Object.values(data.data).map(c => ({name:c.name,img:`https://ddragon.leagueoflegends.com/cdn/img/champion/loading/${c.id}_0.jpg`})).sort((a,b)=>a.name.localeCompare(b.name));
  } catch (error) {
   console.warn('Using fallback League champion catalog.', error);
@@ -311,9 +333,10 @@ function createSpellControls() {
  [1,2,3,4,5,11,12,13,14,15].forEach((slot,index) => {
   const label=document.createElement('label'); label.className='spell-control'; label.htmlFor=`spell-select-${slot}`;
   const caption=document.createElement('span'); caption.textContent=`${index<5?'BLUE':'RED'} · PLAYER ${index%5+1}`;
+  const icon=document.createElement('img'); icon.className='spell-control-icon'; icon.alt=''; icon.hidden=true;
   const select=document.createElement('select'); select.id=`spell-select-${slot}`; select.dataset.slot=slot;
   select.addEventListener('change',()=>setSpell(slot,select.value));
-  label.append(caption,select); container.appendChild(label);
+  label.append(caption,icon,select); container.appendChild(label);
  });
  refreshSpellOptions();
 }
@@ -330,9 +353,22 @@ function refreshSpellOptions() {
 function setSpell(slot,spell) {
  const display=$(`spell-display-${slot}`), control=$(`spell-select-${slot}`);
  if(!display)return;
- display.textContent=spell||''; display.classList.toggle('visible',Boolean(spell));
+ display.innerHTML='';
+ if(spell){
+  const img=document.createElement('img'); img.className='spell-tag-icon'; img.src=spellImages[activeGame][spell]||''; img.alt=''; img.onerror=()=>{img.hidden=true;};
+  const name=document.createElement('span'); name.textContent=spell;
+  display.append(img,name);
+ }
+ display.classList.toggle('visible',Boolean(spell));
  display.title=spell?`${activeGame==='mlbb'?'Battle Spell':'Summoner Spell'}: ${spell}`:'';
  if(control && control.value!==spell)control.value=spell;
+ const label=control?.closest('.spell-control');
+ const icon=label?.querySelector('.spell-control-icon');
+ if(icon){
+  icon.src=spell?spellImages[activeGame][spell]||'':'';
+  icon.hidden=!spell;
+  icon.alt=spell?`${spell} icon`:'';
+ }
 }
 function switchGame(game) {
  if(!['mlbb','lol'].includes(game))return;
