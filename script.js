@@ -189,7 +189,9 @@ async function loadValorantAgents() {
    .filter(agent => agent.isPlayableCharacter && agent.displayName)
    .map(agent => ({
     name: agent.displayName,
-    img: agent.background || agent.fullPortrait || agent.fullPortraitV2 || agent.bustPortrait || agent.displayIcon
+    // Use the transparent full-body render as the foreground layer.
+    // The VALORANT card CSS builds the complete agent-tab style artwork behind it.
+    img: agent.fullPortrait || agent.fullPortraitV2 || agent.bustPortrait || agent.displayIcon
    }))
    .sort((a,b) => a.name.localeCompare(b.name));
   if (!valorantAgents.length) throw new Error('VALORANT agent list was empty');
@@ -302,6 +304,11 @@ function updateHeroImage(hero, id) {
     const tag = $(`hero-tag-${id}`);            // only exists on pick cards
 
     display.innerHTML = '';
+    if (activeGame === 'valorant') {
+        display.dataset.agentName = hero.name.toUpperCase();
+    } else {
+        delete display.dataset.agentName;
+    }
     const img = document.createElement('img');
     img.src = hero.img;
     img.alt = hero.name;
@@ -329,6 +336,7 @@ function clearSlot(id) {
     $(`search-${id}`).value = '';
     if (id <= 5 || (id >= 11 && id <= 15)) { setSpell(id, '', 0); setSpell(id, '', 1); }
     $(`image-display-${id}`).innerHTML = '';
+    delete $(`image-display-${id}`).dataset.agentName;
     $(`dropdown-items-${id}`).innerHTML = '';
     const tag = $(`hero-tag-${id}`);
     if (tag) {
