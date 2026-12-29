@@ -384,7 +384,7 @@ function createSpellControls() {
 function refreshSpellOptions() {
  document.querySelectorAll('.spell-control select').forEach(select=>{
   const slot=Number(select.dataset.slot), spellIndex=Number(select.dataset.spellIndex);
-  const options=spellCatalogs[activeGame], previous=selectedSpells[slot]?.[spellIndex]||'';
+  const options=spellCatalogs[activeGame] || [], previous=selectedSpells[slot]?.[spellIndex]||'';
   select.innerHTML='<option value="">No spell selected</option>';
   options.forEach(spell=>{const option=document.createElement('option');option.value=spell;option.textContent=spell;select.appendChild(option);});
   select.value=options.includes(previous)?previous:'';
@@ -395,7 +395,7 @@ function refreshSpellOptions() {
 
   // Keep selector artwork synchronized when options are rebuilt or restored.
   const icon=label.querySelector('.spell-control-icon');
-  const imageUrl=select.value ? spellImages[activeGame][select.value] : '';
+  const imageUrl=select.value ? spellImages[activeGame]?.[select.value] : '';
   icon.onerror=()=>{icon.hidden=true;};
   icon.onload=()=>{icon.hidden=false;};
   icon.hidden=!imageUrl;
@@ -412,7 +412,7 @@ function setSpell(slot,spell,spellIndex=0) {
  if(control && control.value!==(spell||''))control.value=spell||'';
  const icon=control?.closest('.spell-control')?.querySelector('.spell-control-icon');
  if(icon){
-  icon.src=spell?spellImages[activeGame][spell]||'':'';
+  icon.src=spell?spellImages[activeGame]?.[spell]||'':'';
   icon.hidden=!spell;
   icon.alt=spell?`${spell} icon`:'';
  }
@@ -426,7 +426,7 @@ function renderSpellBadges(slot) {
  spells.forEach(spell=>{
   if(!spell)return;
   const item=document.createElement('span'); item.className='spell-badge-item';
-  const img=document.createElement('img'); img.className='spell-tag-icon'; img.src=spellImages[activeGame][spell]||''; img.alt=`${spell} icon`;
+  const img=document.createElement('img'); img.className='spell-tag-icon'; img.src=spellImages[activeGame]?.[spell]||''; img.alt=`${spell} icon`;
   img.onerror=()=>{img.hidden=true;};
   img.onload=()=>{img.hidden=false;};
   // Draft cards show spell artwork only; the selector keeps its text options.
