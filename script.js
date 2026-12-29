@@ -382,7 +382,7 @@ function switchGame(game) {
  document.title=game==='mlbb'?'MLBB DRAFT AND BAN TOOL':'LEAGUE OF LEGENDS DRAFT TOOL';
  if(game==='lol' && leagueChampions.length===0) {
   $('game-mode-hint').textContent='Loading League of Legends champion list…';
-  loadLeagueChampions().then(()=>{if(activeGame==='lol'){$('game-mode-hint').textContent='League of Legends draft mode · Champions and Summoner Spells';}});
+  loadLeagueChampions().then(()=>{if(activeGame==='lol'){refreshSpellOptions();$('game-mode-hint').textContent='League of Legends draft mode · Champions and Summoner Spells';}});
  }
 }
 $('game-selector').addEventListener('change',event=>switchGame(event.target.value));
