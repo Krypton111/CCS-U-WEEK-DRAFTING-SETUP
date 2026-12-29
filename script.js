@@ -189,7 +189,10 @@ async function loadValorantAgents() {
    .filter(agent => agent.isPlayableCharacter && agent.displayName)
    .map(agent => ({
     name: agent.displayName,
-    img: agent.background || agent.fullPortrait || agent.fullPortraitV2 || agent.bustPortrait || agent.displayIcon
+    // Use the agent's wide background artwork as the card backdrop and
+    // the transparent full-body render as the foreground character.
+    background: agent.background || '',
+    img: agent.fullPortraitV2 || agent.fullPortrait || agent.bustPortrait || agent.displayIcon
    }))
    .sort((a,b) => a.name.localeCompare(b.name));
   if (!valorantAgents.length) throw new Error('VALORANT agent list was empty');
@@ -302,11 +305,18 @@ function updateHeroImage(hero, id) {
     const tag = $(`hero-tag-${id}`);            // only exists on pick cards
 
     display.innerHTML = '';
+    display.style.backgroundImage = hero.background ? `url("${hero.background}")` : '';
+    display.style.backgroundSize = 'cover';
+    display.style.backgroundPosition = 'center';
+    display.style.backgroundRepeat = 'no-repeat';
     const img = document.createElement('img');
     img.src = hero.img;
     img.alt = hero.name;
     img.className = 'fly-in';
-    img.onerror = () => { img.style.visibility = 'hidden'; console.warn(`Could not load champion art for ${hero.name}: ${img.src}`); }; // image file missing: keep card clean
+    img.onerror = () => {
+        img.style.visibility = 'hidden';
+        console.warn(`Could not load champion art for ${hero.name}: ${img.src}`);
+    };
     display.appendChild(img);
 
     if (tag) {
@@ -329,6 +339,7 @@ function clearSlot(id) {
     $(`search-${id}`).value = '';
     if (id <= 5 || (id >= 11 && id <= 15)) { setSpell(id, '', 0); setSpell(id, '', 1); }
     $(`image-display-${id}`).innerHTML = '';
+    $(`image-display-${id}`).style.backgroundImage = '';
     $(`dropdown-items-${id}`).innerHTML = '';
     const tag = $(`hero-tag-${id}`);
     if (tag) {
