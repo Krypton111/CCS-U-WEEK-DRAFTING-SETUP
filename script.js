@@ -333,7 +333,8 @@ function setSpell(slot,spell) {
 function switchGame(game) {
  if(!['mlbb','lol'].includes(game))return;
  activeGame=game; heroes=game==='mlbb'?mobileLegendsHeroes:leagueChampions;
- closeAllDropdowns(); resetAllDropdowns();
+ closeAllDropdowns();
+ for (let slot = 1; slot <= TOTAL_SLOTS; slot++) clearSlot(slot);
  document.querySelectorAll('.dropdown').forEach(input=>{input.value='';});
  $('game-mode-hint').textContent=game==='mlbb'?'Mobile Legends draft mode · Heroes and Battle Spells':'League of Legends draft mode · Champions and Summoner Spells';
  refreshSpellOptions();
